@@ -15,6 +15,7 @@ export const useUserStore = defineStore(
 	() => {
 		const userInfo = ref<UserInfo | null>(null);
 		const token = ref<string | undefined>(undefined);
+		const refreshToken = ref<string | undefined>(undefined);
 		const roleList = ref<any[]>([]);
 		const sessionTimeout = ref<boolean>(false);
 		const lastUpdateTime = ref(0);
@@ -31,6 +32,11 @@ export const useUserStore = defineStore(
 		const getToken = computed((): string => {
 			const localStorage = window.localStorage;
 			return token.value || localStorage.getItem('token') || '';
+		});
+
+		const getRefreshToken = computed((): string => {
+			const localStorage = window.localStorage;
+			return refreshToken.value || localStorage.getItem('refreshToken') || '';
 		});
 
 		const getMenuInfo = computed((): MenuInfoData[] | null => {
@@ -74,6 +80,11 @@ export const useUserStore = defineStore(
 		function setToken(info: string | undefined) {
 			token.value = info ? info : '';
 			localStorage.setItem('token', token.value);
+		}
+
+		function setRefreshToken(info: string | undefined) {
+			refreshToken.value = info || '';
+			localStorage.setItem('refreshToken', refreshToken.value);
 		}
 
 		function setMenuInfo(info: MenuInfoData[] | null | undefined) {
@@ -122,13 +133,18 @@ export const useUserStore = defineStore(
 					message: messageInfo,
 				} = await loginApi(loginParams);
 				if (code == '200' && data) {
-					const { token: tokenVal, admin } = data;
+					const {
+						token: tokenVal,
+						refreshToken: refreshTokenVal,
+						admin,
+					} = data;
 					console.log('【登录响应 - 个人信息 admin】:', admin);
 					const normalizedContext = normalizePermissionContext(admin);
 					// save userInfo
 					setUserInfo(admin);
 					// save token
 					setToken(tokenVal);
+					setRefreshToken(refreshTokenVal);
 					setPermissionContext(normalizedContext);
 					// Menus loaded on enter via GET /user/menus (login slim)
 					setMenuInfo(null);
@@ -152,6 +168,7 @@ export const useUserStore = defineStore(
 
 		function resetAuth() {
 			token.value = '';
+			refreshToken.value = '';
 			userInfo.value = null;
 			roleList.value = [];
 			menuInfo.value = null;
@@ -162,6 +179,7 @@ export const useUserStore = defineStore(
 			sessionTimeout.value = false;
 			const keys = [
 				'token',
+				'refreshToken',
 				'userInfo',
 				'menuInfo',
 				'hasRoute',
@@ -177,6 +195,7 @@ export const useUserStore = defineStore(
 		return {
 			userInfo,
 			token,
+			refreshToken,
 			roleList,
 			sessionTimeout,
 			lastUpdateTime,
@@ -187,6 +206,7 @@ export const useUserStore = defineStore(
 			permissionContext,
 			getUserInfo,
 			getToken,
+			getRefreshToken,
 			getMenuInfo,
 			getSessionTimeout,
 			getLastUpdateTime,
@@ -195,6 +215,7 @@ export const useUserStore = defineStore(
 			getOrgInfo,
 			getPermissionContext,
 			setToken,
+			setRefreshToken,
 			setMenuInfo,
 			changeRouteStatus,
 			setUserInfo,
@@ -209,6 +230,7 @@ export const useUserStore = defineStore(
 		persist: piniaPersistConfig('app-user', [
 			'userInfo',
 			'token',
+			'refreshToken',
 			'roleList',
 			'menuInfo',
 			'orgInfo',

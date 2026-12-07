@@ -465,13 +465,11 @@ const showLogoutConfirm = () => {
 // 执行注销
 const handleLogout = async () => {
 	try {
-		await logoutApi();
+		await logoutApi(userStore.getRefreshToken);
 	} catch (error: unknown) {
 		// 忽略服务端网络注销失败，直接清理本地状态
 	} finally {
-		userStore.setUserInfo(null);
-		userStore.setToken('');
-		userStore.changeRouteStatus(false);
+		userStore.resetAuth();
 		refreshRouter();
 		await router.push('/login');
 		message.success('已安全退出登录');

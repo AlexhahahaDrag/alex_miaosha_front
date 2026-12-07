@@ -33,7 +33,111 @@ const request = axios.create({
 	timeout: getRequestTimeout(),
 });
 
+const requestFile = axios.create({
+	timeout: getRequestTimeout(),
+});
+
 axios.defaults.headers.post['Content-Type'] = 'application/json';
+
+const REFRESH_URL = '/api/am-user/api/v1/user/refreshToken';
+const AUTH_WHITE_LIST = ['/user/login', '/user/captcha', '/user/register', '/user/refreshToken'];
+
+const isAuthWhiteListUrl = (url?: string): boolean =>
+	Boolean(url && AUTH_WHITE_LIST.some((path) => url.includes(path)));
+
+let isRefreshing = false;
+let pendingQueue: Array<{
+	resolve: (token: string) => void;
+	reject: (err: unknown) => void;
+}> = [];
+
+const flushPendingQueue = (newToken: string | null, err?: unknown) => {
+	pendingQueue.forEach(({ resolve, reject }) => {
+		if (newToken) {
+			resolve(newToken);
+		} else {
+			reject(err);
+		}
+	});
+	pendingQueue = [];
+};
+
+const clearAuthAndRedirect = (tip = '登录态已失效，请重新登录！') => {
+	message.warning(tip, 3);
+	const userStore = useUserStore();
+	userStore.resetAuth();
+	router.push({ name: 'login' });
+};
+
+const refreshAccessToken = async (): Promise<string | null> => {
+	const userStore = useUserStore();
+	const currentRefreshToken = userStore.getRefreshToken;
+	if (!currentRefreshToken) {
+		return null;
+	}
+	try {
+		const { code, data } = (await request.post(REFRESH_URL, {
+			refreshToken: currentRefreshToken,
+		})) as ResponseBody<{ token?: string; refreshToken?: string }>;
+		if ((String(code) === '200') && data?.token) {
+			userStore.setToken(data.token);
+			if (data.refreshToken) {
+				userStore.setRefreshToken(data.refreshToken);
+			}
+			return data.token;
+		}
+		return null;
+	} catch {
+		return null;
+	}
+};
+
+type RetryableConfig = AxiosRequestConfig<any> & { _retry?: boolean };
+
+const tryRefreshAndRetry = async (
+	type: string,
+	config?: RetryableConfig,
+	tip?: string,
+): Promise<any> => {
+	if (!config || config._retry || isAuthWhiteListUrl(config.url)) {
+		clearAuthAndRedirect(tip);
+		return null;
+	}
+	config._retry = true;
+	const instance = type === 'file' ? requestFile : request;
+
+	if (isRefreshing) {
+		return new Promise((resolve, reject) => {
+			pendingQueue.push({
+				resolve: (newToken: string) => {
+					if (config.headers) {
+						config.headers['Authorization'] = newToken;
+					}
+					resolve(instance(config));
+				},
+				reject,
+			});
+		});
+	}
+
+	isRefreshing = true;
+	try {
+		const newToken = await refreshAccessToken();
+		if (newToken) {
+			flushPendingQueue(newToken);
+			if (config.headers) {
+				config.headers['Authorization'] = newToken;
+			}
+			return instance(config);
+		}
+		const err = new Error('Refresh token invalid');
+		flushPendingQueue(null, err);
+		clearAuthAndRedirect(tip);
+		return null;
+	} finally {
+		isRefreshing = false;
+	}
+};
 
 // 异常拦截处理器
 const errorHandler = (type: string) => {
@@ -43,18 +147,18 @@ const errorHandler = (type: string) => {
 			message.warning('请求超时，请稍后再试！', 3);
 			return Promise.reject(error);
 		}
-		if (type === 'file') {
-			return Promise.reject(error.response);
-		}
 		if (error.response) {
 			const { status, headers } = error.response;
-			// 401 / 403 鉴权失败或无权限，清理过期凭据并跳登录页
-			if (status === 401 || status === 403) {
-				message.warning('登录态已失效，请重新登录！', 3);
-				const userStore = useUserStore();
-				userStore.resetAuth();
-				router.push({ name: 'login' });
+			if (status === 401) {
+				const retried = await tryRefreshAndRetry(type, error.config as RetryableConfig);
+				return retried ?? Promise.resolve(error);
+			}
+			if (status === 403) {
+				message.warning('暂无操作权限！', 3);
 				return Promise.resolve(error);
+			}
+			if (type === 'file') {
+				return Promise.reject(error.response);
 			}
 			const { data } = error.response;
 			if (data) {
@@ -65,6 +169,8 @@ const errorHandler = (type: string) => {
 					response = decrypt(data as string);
 				}
 			}
+		} else if (type === 'file') {
+			return Promise.reject(error.response);
 		}
 		return Promise.resolve(response);
 	};
@@ -100,7 +206,7 @@ const requestHandler = (type: string) => {
 					}
 				}
 			}
-		} else {
+		} else if (!isAuthWhiteListUrl(config.url)) {
 			router.push({ name: 'login' });
 		}
 		return config;
@@ -124,17 +230,16 @@ const responseHandler = (type: string) => {
 		} else {
 			resData = decrypt(data);
 		}
-		if (
-			resData?.code == 401 ||
-			resData?.code == 403 ||
-			resData?.code == '401' ||
-			resData?.code == '403'
-		) {
-			message.warning(resData?.message || '登录态已失效，请重新登录！', 3);
-			const userStore = useUserStore();
-			userStore.resetAuth();
-			router.push({ name: 'login' });
-			return;
+		if (String(resData?.code) === '401') {
+			return tryRefreshAndRetry(
+				type,
+				response.config as RetryableConfig,
+				resData?.message || '登录态已失效，请重新登录！',
+			);
+		}
+		if (String(resData?.code) === '403') {
+			message.warning(resData?.message || '暂无操作权限！', 3);
+			return resData;
 		}
 		return resData;
 	};
@@ -144,10 +249,6 @@ const responseHandler = (type: string) => {
 request.interceptors.request.use(requestHandler(''), errorHandler(''));
 // 添加响应拦截器
 request.interceptors.response.use(responseHandler(''), errorHandler(''));
-
-const requestFile = axios.create({
-	timeout: getRequestTimeout(),
-});
 
 // 添加请求拦截器
 requestFile.interceptors.request.use(

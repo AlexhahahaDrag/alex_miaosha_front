@@ -9,6 +9,7 @@ export interface LoginAdminData extends UserManagerInfo {
 export interface LoginResultData {
 	admin: LoginAdminData;
 	token: string;
+	refreshToken?: string;
 }
 
 // 登录参数
