@@ -186,9 +186,13 @@ const renderChart = async () => {
 		if (!chartRef.value) return;
 		chartInstance = echarts.init(chartRef.value);
 
-		chartInstance.on('click', (params: any) => {
+		/** 力导向图节点点击事件的最小形态（data.raw 挂载领域对象） */
+		interface GraphClickEvent {
+			data?: { raw?: GiftPersonBalance };
+		}
+		chartInstance.on('click', (params: GraphClickEvent) => {
 			if (params && params.data && params.data.raw) {
-				emit('select-person', params.data.raw as GiftPersonBalance);
+				emit('select-person', params.data.raw);
 			}
 		});
 	}
@@ -197,11 +201,11 @@ const renderChart = async () => {
 
 	const option = {
 		tooltip: {
-			formatter: (p: any) => {
+			formatter: (p: { dataType?: string; data?: { id?: string; raw?: GiftPersonBalance }; name?: string }) => {
 				if (p.dataType === 'node') {
-					if (p.data.id === 'NODE_ME') return '<strong>我 (人际网络中枢)</strong>';
-					if (p.data.raw) {
-						const raw = p.data.raw as GiftPersonBalance;
+					if (p.data?.id === 'NODE_ME') return '<strong>我 (人际网络中枢)</strong>';
+					const raw = p.data?.raw;
+					if (raw) {
 						return `
 							<div style="font-size:12px;padding:3px">
 								<strong>${raw.personName}</strong> (${raw.relationTypeName || '未分类'})<br/>

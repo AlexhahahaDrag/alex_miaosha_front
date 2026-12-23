@@ -107,7 +107,11 @@ const renderChart = async () => {
 		if (!chartRef.value) return;
 		chartInstance = echarts.init(chartRef.value);
 
-		chartInstance.on('click', (params: any) => {
+		/** 热力图单元格点击事件的最小形态（data 为 [日期, 数值] 序列值） */
+		interface HeatmapClickEvent {
+			data?: [string, number];
+		}
+		chartInstance.on('click', (params: HeatmapClickEvent) => {
 			if (params && params.data && params.data[0]) {
 				const dateStr = params.data[0] as string;
 				const found = (props.dailyData || []).find((d) => d.date === dateStr) || {
@@ -137,8 +141,8 @@ const renderChart = async () => {
 	const option = {
 		tooltip: {
 			position: 'top',
-			formatter: (p: any) => {
-				const d = p.data[0];
+			formatter: (p: { data?: [string, number] }) => {
+				const d = p.data?.[0];
 				const found = (props.dailyData || []).find((item) => item.date === d);
 				if (!found || (found.receive === 0 && found.give === 0)) {
 					return `<div style="font-size:12px;padding:2px"><strong>${d}</strong><br/>暂无人情往来记录</div>`;

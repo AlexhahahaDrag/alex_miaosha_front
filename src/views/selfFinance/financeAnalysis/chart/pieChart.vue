@@ -27,6 +27,7 @@
 <script setup lang="ts">
 import { Empty } from 'ant-design-vue';
 import { getCategoryEmoji } from '@/views/selfFinance/financeManager/config';
+import type { ChartFormatterItem } from '@/utils/echarts/loadEcharts';
 
 const simpleImage = Empty.PRESENTED_IMAGE_SIMPLE;
 
@@ -90,7 +91,7 @@ const options = computed(() => {
 		color: colors,
 		tooltip: {
 			trigger: 'item',
-			formatter: (params: any) => {
+			formatter: (params: ChartFormatterItem) => {
 				const val = Number(params.value || 0).toLocaleString(undefined, {
 					minimumFractionDigits: 2,
 					maximumFractionDigits: 2,

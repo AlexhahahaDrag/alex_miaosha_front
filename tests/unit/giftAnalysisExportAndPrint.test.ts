@@ -40,7 +40,9 @@ describe('Gift Analysis Export & Print Contract Tests', () => {
 			emittedEvents.push({ event, payload });
 		};
 
-		const handleChartNodeClick = (params: any) => {
+		const handleChartNodeClick = (
+			params: { data?: { raw?: Record<string, unknown>; id?: string } },
+		) => {
 			if (params && params.data && params.data.raw) {
 				emit('select-person', params.data.raw);
 			}
