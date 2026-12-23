@@ -657,23 +657,26 @@ const summaryItems = computed<RbacSummaryItem[]>(() => {
 	return items;
 });
 
-const handleOk = () => {
+const handleOk = async () => {
 	if (isReadonly.value) {
 		modelInfo.value.open = false;
 		return;
 	}
 	errorText.value = '';
-	loading.value = true;
-	if (!formRef.value) {
-		loading.value = false;
+	if (!formRef.value) return;
+	try {
+		await formRef.value.validate();
+	} catch {
 		return;
 	}
-	formRef.value
-		.validateFields()
-		.then(() => saveUserManager())
-		.catch(() => {
-			loading.value = false;
-		});
+	loading.value = true;
+	try {
+		await saveUserManager();
+	} catch {
+		// 保存函数仅挂 finally，异常在此兜底避免未处理拒绝
+	} finally {
+		loading.value = false;
+	}
 };
 
 const customImageRequest = (file: FileInfo) => {

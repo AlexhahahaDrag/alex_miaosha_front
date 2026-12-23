@@ -418,12 +418,16 @@ const saveGiftPerson = async () => {
 
 const handleOk = async () => {
 	if (!formRef.value) return;
+	try {
+		await formRef.value.validate();
+	} catch {
+		return;
+	}
 	loading.value = true;
 	try {
-		await formRef.value.validateFields();
 		await saveGiftPerson();
 	} catch {
-		// 校验未通过
+		// 保存失败已提示
 	} finally {
 		loading.value = false;
 	}

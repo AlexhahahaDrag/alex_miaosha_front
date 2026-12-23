@@ -362,15 +362,19 @@ const treeSelectData = computed<PermissionInfo[]>(() => {
 	];
 });
 
-const handleOk = () => {
+const handleOk = async () => {
 	if (isReadonly.value || !formRef.value) return;
+	try {
+		await formRef.value.validate();
+	} catch {
+		return;
+	}
 	loading.value = true;
-	formRef.value
-		.validateFields()
-		.then(() => savePermissionInfoManager())
-		.catch(() => {
-			loading.value = false;
-		});
+	try {
+		await savePermissionInfoManager();
+	} finally {
+		loading.value = false;
+	}
 };
 
 const handleCancel = () => {

@@ -226,20 +226,21 @@ const rulesRef = reactive({
 	description: [{ required: true, message: '描述不能为空！' }],
 });
 
-const handleOk = (): void => {
+const handleOk = async (): Promise<void> => {
 	if (props.isReadonly) {
 		drawerOpen.value = false;
 		return;
 	}
+	if (!formRef.value) return;
+	try {
+		await formRef.value.validate();
+	} catch {
+		return;
+	}
 	loading.value = true;
-	if (formRef.value) {
-		formRef.value
-			.validateFields()
-			.then(() => saveShopStockAttrsManager())
-			.catch(() => {
-				loading.value = false;
-			});
-	} else {
+	try {
+		await saveShopStockAttrsManager();
+	} finally {
 		loading.value = false;
 	}
 };

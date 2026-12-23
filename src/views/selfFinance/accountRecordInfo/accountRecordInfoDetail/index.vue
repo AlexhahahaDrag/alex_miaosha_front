@@ -230,19 +230,24 @@ const formattedAvliDate = computed(() => {
 	return formatDate(formState.value.avliDate);
 });
 
-const handleOk = () => {
+const handleOk = async () => {
 	if (isReadonly.value) {
 		handleCancel();
 		return;
 	}
-	if (formRef.value) {
-		loading.value = true;
-		formRef.value
-			.validateFields()
-			.then(() => saveAccountRecordInfoManager())
-			.catch(() => {
-				loading.value = false;
-			});
+	if (!formRef.value) return;
+	try {
+		await formRef.value.validate();
+	} catch {
+		return;
+	}
+	loading.value = true;
+	try {
+		await saveAccountRecordInfoManager();
+	} catch {
+		// 保存函数仅挂 finally，异常在此兜底避免未处理拒绝
+	} finally {
+		loading.value = false;
 	}
 };
 

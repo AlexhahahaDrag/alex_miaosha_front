@@ -345,17 +345,22 @@ const handleAiPlan = async () => {
 	}
 };
 
-const handleOk = () => {
+const handleOk = async () => {
 	if (isReadonly.value) {
 		handleCancel();
 		return;
 	}
-	if (formRef.value) {
-		loading.value = true;
-		formRef.value
-			.validateFields()
-			.then(() => saveCpnCouponInfo())
-			.catch(() => (loading.value = false));
+	if (!formRef.value) return;
+	try {
+		await formRef.value.validate();
+	} catch {
+		return;
+	}
+	loading.value = true;
+	try {
+		await saveCpnCouponInfo();
+	} finally {
+		loading.value = false;
 	}
 };
 

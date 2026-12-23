@@ -270,15 +270,16 @@ const handleOk = async (): Promise<void> => {
 		drawerOpen.value = false;
 		return;
 	}
+	if (!formRef.value) return;
+	try {
+		await formRef.value.validate();
+	} catch {
+		return;
+	}
 	loading.value = true;
-	if (formRef.value) {
-		try {
-			await formRef.value.validateFields();
-			await saveShopStockBatchManager();
-		} catch {
-			loading.value = false;
-		}
-	} else {
+	try {
+		await saveShopStockBatchManager();
+	} finally {
 		loading.value = false;
 	}
 };

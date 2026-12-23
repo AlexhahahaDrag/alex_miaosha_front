@@ -394,19 +394,22 @@ const selectableTreeData = computed(() => {
 
 const formState = ref<OrgInfoData>({});
 
-const handleOk = () => {
+const handleOk = async () => {
 	if (isReadonly.value) {
 		handleCancel();
 		return;
 	}
+	if (!formRef.value) return;
+	try {
+		await formRef.value.validate();
+	} catch {
+		return;
+	}
 	loading.value = true;
-	if (formRef.value) {
-		formRef.value
-			.validateFields()
-			.then(() => saveOrgInfoManager())
-			.catch(() => {
-				loading.value = false;
-			});
+	try {
+		await saveOrgInfoManager();
+	} finally {
+		loading.value = false;
 	}
 };
 

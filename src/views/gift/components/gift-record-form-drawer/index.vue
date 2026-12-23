@@ -563,9 +563,19 @@ const handleSave = async () => {
 	if (!formRef.value) {
 		return;
 	}
+	try {
+		await formRef.value.validate();
+	} catch (error: any) {
+		if (error?.errorFields?.[0]?.name) {
+			formRef.value?.scrollToField(error.errorFields[0].name, {
+				behavior: 'smooth',
+				block: 'center',
+			});
+		}
+		return;
+	}
 	saving.value = true;
 	try {
-		await formRef.value.validateFields();
 		let params: Record<string, any> = {
 			id: formInfo.value.id || undefined,
 			eventId: formInfo.value.eventId || undefined,
@@ -597,12 +607,6 @@ const handleSave = async () => {
 		}
 	} catch (error: any) {
 		console.error('保存礼金记录失败:', error);
-		if (error?.errorFields?.[0]?.name) {
-			formRef.value?.scrollToField(error.errorFields[0].name, {
-				behavior: 'smooth',
-				block: 'center',
-			});
-		}
 	} finally {
 		saving.value = false;
 	}

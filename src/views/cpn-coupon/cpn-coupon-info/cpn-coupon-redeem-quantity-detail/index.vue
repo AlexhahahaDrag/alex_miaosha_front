@@ -183,17 +183,22 @@ const onPlusQuantity = () => {
 	);
 };
 
-const onOk = () => {
+const onOk = async () => {
 	if (maxRedeemQuantity.value <= 0) {
 		message.warning('当前消费券无可核销数量');
 		return;
 	}
+	if (!formRef.value) return;
+	try {
+		await formRef.value.validate();
+	} catch {
+		return;
+	}
 	loading.value = true;
-	if (formRef.value) {
-		formRef.value
-			.validateFields()
-			.then(() => onSubmit())
-			.catch(() => (loading.value = false));
+	try {
+		await onSubmit();
+	} finally {
+		loading.value = false;
 	}
 };
 

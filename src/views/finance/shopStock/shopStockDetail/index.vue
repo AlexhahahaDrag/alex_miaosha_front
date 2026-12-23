@@ -349,20 +349,21 @@ const unitProfitText = computed(() => {
 	return (sale - cost).toFixed(2);
 });
 
-const handleOk = () => {
+const handleOk = async () => {
 	if (props.isReadonly) {
 		drawerOpen.value = false;
 		return;
 	}
+	if (!formRef.value) return;
+	try {
+		await formRef.value.validate();
+	} catch {
+		return;
+	}
 	loading.value = true;
-	if (formRef.value) {
-		formRef.value
-			.validateFields()
-			.then(() => saveShopStockManager())
-			.catch(() => {
-				loading.value = false;
-			});
-	} else {
+	try {
+		await saveShopStockManager();
+	} finally {
 		loading.value = false;
 	}
 };

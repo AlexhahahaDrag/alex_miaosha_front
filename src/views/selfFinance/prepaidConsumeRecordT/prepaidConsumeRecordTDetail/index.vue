@@ -179,15 +179,18 @@ const open = defineModel<boolean>('open', { default: false });
 
 const formState = ref<PrepaidConsumeRecordTDetail>({});
 
-const handleOk = (): void => {
-	if (formRef.value) {
-		loading.value = true;
-		formRef.value
-			.validateFields()
-			.then(() => savePrepaidConsumeRecordTManager())
-			.catch(() => {
-				loading.value = false;
-			});
+const handleOk = async (): Promise<void> => {
+	if (!formRef.value) return;
+	try {
+		await formRef.value.validate();
+	} catch {
+		return;
+	}
+	loading.value = true;
+	try {
+		await savePrepaidConsumeRecordTManager();
+	} finally {
+		loading.value = false;
 	}
 };
 

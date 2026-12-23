@@ -96,10 +96,13 @@ const createForm = ref<GiftEventInfo>({
 
 const handleCreate = async () => {
 	if (!formRef.value) return;
+	try {
+		await formRef.value.validate();
+	} catch {
+		return;
+	}
 	creating.value = true;
 	try {
-		await formRef.value.validateFields();
-
 		let params: Record<string, any> = {
 			eventName: createForm.value.eventName?.trim() || undefined,
 			eventType: createForm.value.eventType || undefined,
@@ -121,7 +124,7 @@ const handleCreate = async () => {
 			message.error(msg || '创建失败');
 		}
 	} catch (e) {
-		// validation failed
+		// 创建失败已提示
 	} finally {
 		creating.value = false;
 	}

@@ -114,8 +114,12 @@ const rulesRef: Record<string, Rule[]> = {
 const confirmRecharge = async () => {
 	if (!formRef.value) return;
 	try {
-		await formRef.value.validateFields();
-		submitting.value = true;
+		await formRef.value.validate();
+	} catch {
+		return;
+	}
+	submitting.value = true;
+	try {
 		const params = {
 			id: props.data?.id ? String(props.data.id) : null,
 			cardId: rechargeForm.cardName,
@@ -138,7 +142,7 @@ const confirmRecharge = async () => {
 			message.error(messageInfo || '操作失败！');
 		}
 	} catch {
-		// 表单校验未通过
+		// 操作失败已提示
 	} finally {
 		submitting.value = false;
 	}

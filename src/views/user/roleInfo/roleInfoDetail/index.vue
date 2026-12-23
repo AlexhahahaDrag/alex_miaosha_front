@@ -397,15 +397,19 @@ const orgIdsChanged = (next: string[], prev: string[]) => {
 	return next.some((id) => !prevSet.has(id));
 };
 
-const handleOk = () => {
+const handleOk = async () => {
 	if (isReadonly.value || !formRef.value) return;
+	try {
+		await formRef.value.validate();
+	} catch {
+		return;
+	}
 	loading.value = true;
-	formRef.value
-		.validateFields()
-		.then(() => saveRoleInfoManager())
-		.catch(() => {
-			loading.value = false;
-		});
+	try {
+		await saveRoleInfoManager();
+	} finally {
+		loading.value = false;
+	}
 };
 
 const handleCancel = () => {

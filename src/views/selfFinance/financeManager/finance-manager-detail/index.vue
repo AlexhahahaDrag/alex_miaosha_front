@@ -750,25 +750,34 @@ onUnmounted(() => {
 	window.removeEventListener('keydown', handleGlobalKeydown, true);
 });
 
-const handleOk = () => {
+const handleOk = async () => {
 	if (isReadonly.value) {
 		handleCancel();
 		return;
 	}
-	if (formRef.value) {
-		loading.value = true;
-		formRef.value
-			.validateFields()
-			.then(() => saveFinanceManager())
-			.catch(() => (loading.value = false));
+	if (!formRef.value) return;
+	try {
+		await formRef.value.validate();
+	} catch {
+		return;
+	}
+	loading.value = true;
+	try {
+		await saveFinanceManager();
+	} finally {
+		loading.value = false;
 	}
 };
 
 const handleSaveAndContinue = async () => {
 	if (!formRef.value) return;
 	try {
-		await formRef.value.validateFields();
-		loading.value = true;
+		await formRef.value.validate();
+	} catch {
+		return;
+	}
+	loading.value = true;
+	try {
 		const { code, message: messageInfo } = await addFinanceManger(
 			formState.value,
 		);
@@ -787,7 +796,7 @@ const handleSaveAndContinue = async () => {
 			message.error(messageInfo || '保存失败！');
 		}
 	} catch (err) {
-		console.warn('表单验证未通过:', err);
+		console.warn('保存账目失败:', err);
 	} finally {
 		loading.value = false;
 	}

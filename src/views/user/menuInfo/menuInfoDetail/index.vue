@@ -483,15 +483,19 @@ const treeSelectData = computed<MenuInfoData[]>(() => {
 	];
 });
 
-const handleOk = () => {
+const handleOk = async () => {
 	if (isReadonly.value || !formRef.value) return;
+	try {
+		await formRef.value.validate();
+	} catch {
+		return;
+	}
 	loading.value = true;
-	formRef.value
-		.validateFields()
-		.then(() => saveMenuInfoManager())
-		.catch(() => {
-			loading.value = false;
-		});
+	try {
+		await saveMenuInfoManager();
+	} finally {
+		loading.value = false;
+	}
 };
 
 const handleCancel = () => {
