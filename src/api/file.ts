@@ -10,10 +10,10 @@ import {
 const baseFileManager = '/file-info';
 
 /** 文件上传/编辑的附加参数（type 为业务域标识，id 为编辑时目标文件 ID） */
-export interface FileManagerUploadConfig {
+export type FileManagerUploadConfig = {
 	type?: string;
 	id?: string;
-}
+};
 
 const fileUrl = {
 	page: '/page',
