@@ -253,7 +253,7 @@ const {
 
 const { pagination, handleTableChange, setTotal, resetPagination } =
 	usePagination({
-		onChange: (paginationInfo) => {
+		onChange: (paginationInfo: PageInfo) => {
 			const params = {
 				...searchInfo.value,
 				saleDateFrom:
@@ -274,15 +274,15 @@ const isReadonlyMode = ref<boolean>(false);
 
 const pageIncomeSum = computed(() =>
 	dataSource.value
-		.filter((item) => item.incomeAndExpenses === 'income' && item.isValid !== '0')
-		.reduce((sum, item) => sum + Number(item.saleAmount || 0), 0)
+		.filter((item: ShopFinanceData) => item.incomeAndExpenses === 'income' && item.isValid !== '0')
+		.reduce((sum: number, item: ShopFinanceData) => sum + Number(item.saleAmount || 0), 0)
 		.toFixed(2),
 );
 
 const pageExpenseSum = computed(() =>
 	dataSource.value
-		.filter((item) => item.incomeAndExpenses !== 'income' && item.isValid !== '0')
-		.reduce((sum, item) => sum + Number(item.saleAmount || 0), 0)
+		.filter((item: ShopFinanceData) => item.incomeAndExpenses !== 'income' && item.isValid !== '0')
+		.reduce((sum: number, item: ShopFinanceData) => sum + Number(item.saleAmount || 0), 0)
 		.toFixed(2),
 );
 
@@ -341,7 +341,7 @@ const getShopFinanceListPage = async (
 			message: messageInfo,
 		} = await getShopFinancePage(param, cur.current, cur.pageSize);
 		if (code === '200') {
-			dataSource.value = (data?.records || []).map((item) => ({
+			dataSource.value = (data?.records || []).map((item: ShopFinanceData) => ({
 				...item,
 				id: item.id !== undefined ? String(item.id) : undefined,
 			}));

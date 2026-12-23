@@ -54,6 +54,21 @@ export interface GiftPersonProfile {
 	records?: GiftRecordInfo[];
 }
 
+/** 往来对象选中后的背景详情（person 基础信息 + 汇总往来次数） */
+export interface GiftContactDetailInfo extends GiftPersonBusinessInfo {
+	recordCount: number;
+}
+
+/** 快捷事由标签（抽屉 recentEvents/quickEventTags 与 GiftRecordEventField 共用形态） */
+export interface GiftQuickEventTag {
+	id: GiftId;
+	name: string;
+	eventType?: string;
+	eventTime?: string;
+	icon?: string;
+	isEvent?: boolean;
+}
+
 export interface GiftPersonQuery {
 	keyword?: string;
 	personId?: GiftId;
@@ -178,7 +193,7 @@ export interface GiftRelationOptionItem {
 	name: string;
 }
 
-/** @deprecated 兼容 Ant Design Select，请使用 GiftRelationOptionItem */
+/** Ant Design Select 选项适配层（label/value 形态）；领域模型见 GiftRelationOptionItem */
 export interface GiftRelationSelectOption {
 	label: string;
 	value: string;
@@ -232,13 +247,6 @@ const PRESET_NAME_TO_CODE: Record<string, string> = {
 	邻里: 'NEIGHBOR',
 	其他: 'OTHER',
 };
-
-/** @deprecated 请使用 useGiftRelationOptions().giftRelationOptions */
-export const giftRelationOptions: GiftRelationSelectOption[] =
-	FALLBACK_GIFT_RELATION_OPTIONS.map((item) => ({
-		label: item.name,
-		value: PRESET_NAME_TO_CODE[item.name] || item.id,
-	}));
 
 /** 表单「自定义关系」选项值，不入库 */
 export const RELATION_CUSTOM = 'CUSTOM';
@@ -470,12 +478,6 @@ const EVENT_PRESET_NAME_TO_CODE: Record<string, string> = {
 
 /** 表单「自定义事由类型」选项值，不入库 */
 export const EVENT_TYPE_CUSTOM = 'CUSTOM';
-
-/** @deprecated 请使用 useGiftEventTypeOptions().giftEventTypeOptions */
-export const giftEventOptions = FALLBACK_GIFT_EVENT_OPTIONS.map((item) => ({
-	label: item.name,
-	value: EVENT_PRESET_NAME_TO_CODE[item.name] || item.id,
-}));
 
 export function resolveEventPresetCode(
 	presetId: string,

@@ -28,12 +28,14 @@
 <script setup lang="ts">
 import { loadEcharts, type EChartsType } from '@/utils/echarts/loadEcharts';
 import { formatMonth } from '@/utils/dayjs';
+import type { GiftAmountTrend } from '@/views/gift/config';
+import type { AnalysisData } from '@/views/selfFinance/financeAnalysis/analysis';
 
 interface Props {
 	isFamilyContext: boolean;
-	trendData: any[];
-	categoryData: any[];
-	monthExpenseList: any[];
+	trendData: GiftAmountTrend[];
+	categoryData: AnalysisData[];
+	monthExpenseList: AnalysisData[];
 }
 
 const props = defineProps<Props>();
@@ -62,12 +64,12 @@ const onChartResize = () => {
 
 const renderComprehensiveTrend = () => {
 	if (!chartInstance) return;
-	const months = props.trendData.map((item) => item.label || '');
-	const giftGives = props.trendData.map((item) => item.giveAmount || 0);
-	const giftReceives = props.trendData.map((item) => item.receiveAmount || 0);
+	const months = props.trendData.map((item: GiftAmountTrend) => item.label || '');
+	const giftGives = props.trendData.map((item: GiftAmountTrend) => item.giveAmount || 0);
+	const giftReceives = props.trendData.map((item: GiftAmountTrend) => item.receiveAmount || 0);
 
 	const expenseMap = new Map<string, number>();
-	props.monthExpenseList.forEach((e) => {
+	props.monthExpenseList.forEach((e: AnalysisData) => {
 		if (e.infoDate) {
 			const mKey = formatMonth(e.infoDate);
 			expenseMap.set(mKey, (expenseMap.get(mKey) || 0) + Number(e.amount || 0));
@@ -132,9 +134,9 @@ const renderComprehensiveTrend = () => {
 
 const renderCategoryPie = () => {
 	if (!chartInstance) return;
-	const pieData = (props.categoryData || []).map((item) => ({
-		name: item.categoryName || item.name || '其他',
-		value: Number(item.amount || item.value || 0),
+	const pieData = (props.categoryData || []).map((item: AnalysisData) => ({
+		name: item.typeName || '其他',
+		value: Number(item.amount || 0),
 	}));
 
 	chartInstance.setOption(
@@ -174,9 +176,9 @@ const renderCategoryPie = () => {
 
 const renderGiftTrend = () => {
 	if (!chartInstance) return;
-	const months = props.trendData.map((item) => item.label || '');
-	const gives = props.trendData.map((item) => item.giveAmount || 0);
-	const receives = props.trendData.map((item) => item.receiveAmount || 0);
+	const months = props.trendData.map((item: GiftAmountTrend) => item.label || '');
+	const gives = props.trendData.map((item: GiftAmountTrend) => item.giveAmount || 0);
+	const receives = props.trendData.map((item: GiftAmountTrend) => item.receiveAmount || 0);
 
 	chartInstance.setOption(
 		{

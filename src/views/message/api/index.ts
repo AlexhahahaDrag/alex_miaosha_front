@@ -7,8 +7,6 @@ import {
 	type UserNoticeConfigData,
 } from '@/views/message/config';
 
-export { normalizeMessageIds };
-
 const base = '/sys-message-info';
 const baseUrl = () => `${baseService.finance}${base}`;
 

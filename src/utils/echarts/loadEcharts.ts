@@ -39,3 +39,18 @@ export function loadEcharts(): Promise<typeof echarts> {
 }
 
 export type { EChartsType };
+
+/** echarts tooltip formatter 回调参数的最小形态（未知字段以 unknown 兜底，与官方 CallbackDataParams 双向兼容） */
+export interface ChartFormatterItem {
+	name?: string;
+	seriesName?: string;
+	marker?: string;
+	percent?: number;
+	value?: unknown;
+	axisValue?: unknown;
+	data?: unknown;
+	dataType?: string;
+}
+
+/** tooltip formatter 参数：trigger 为 item 时是单项，为 axis 时是数组 */
+export type ChartFormatterParams = ChartFormatterItem | ChartFormatterItem[];

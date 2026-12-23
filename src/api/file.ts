@@ -9,6 +9,12 @@ import {
 
 const baseFileManager = '/file-info';
 
+/** 文件上传/编辑的附加参数（type 为业务域标识，id 为编辑时目标文件 ID） */
+export interface FileManagerUploadConfig {
+	type?: string;
+	id?: string;
+}
+
 const fileUrl = {
 	page: '/page',
 	url: '',
@@ -16,7 +22,7 @@ const fileUrl = {
 
 // 获取文件列表
 export function getFilePage(
-	params: any,
+	params: Record<string, unknown>,
 	pageNum: number | null | undefined,
 	pageSize: number | null | undefined,
 ): Promise<any> {
@@ -35,7 +41,10 @@ export function getFileDetail(id: string): Promise<any> {
 }
 
 // 添加文件
-export function addFileManager(params: any, config: any): Promise<any> {
+export function addFileManager(
+	params: FormData,
+	config: FileManagerUploadConfig,
+): Promise<any> {
 	return postFileData(
 		baseService.file + baseFileManager + fileUrl.url,
 		params,
@@ -44,7 +53,10 @@ export function addFileManager(params: any, config: any): Promise<any> {
 }
 
 // 编辑文件
-export function editFileManager(params: any, config: any): Promise<any> {
+export function editFileManager(
+	params: FormData,
+	config: FileManagerUploadConfig,
+): Promise<any> {
 	return putData(
 		baseService.file + baseFileManager + fileUrl.url,
 		params,

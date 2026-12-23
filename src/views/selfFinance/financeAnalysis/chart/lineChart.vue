@@ -4,6 +4,7 @@
 
 <script setup lang="ts">
 import type { barItem } from '@/views/selfFinance/financeAnalysis/chart/bar';
+import type { EChartsOption } from 'echarts';
 
 const props = defineProps({
 	config: {
@@ -106,11 +107,11 @@ const setOption = (data: any[]) => {
 					type: 'line',
 					data: data,
 					smooth: true,
-					showSymbol: 0,
+					showSymbol: false,
 					itemStyle: {
 						color: color,
 						lineStyle: {
-							type: 'line',
+							type: 'solid',
 							color: color,
 						},
 					},
@@ -125,12 +126,12 @@ const chartOption = {
 		text: '',
 		left: 'center',
 	},
-	color: [] as string[],
-	tooltip: {} as object,
+	color: [],
+	tooltip: {},
 	xAxis: {
 		type: 'category',
 		boundaryGap: false,
-		data: [] as string[],
+		data: [],
 		axisTick: {
 			alignWithLabel: true,
 		},
@@ -154,10 +155,10 @@ const chartOption = {
 			},
 		},
 	},
-	series: [] as any,
-};
+	series: [],
+} satisfies EChartsOption;
 
-const options = ref<any>(chartOption);
+const options = ref<EChartsOption>(chartOption);
 
 watch(
 	() => props.data,

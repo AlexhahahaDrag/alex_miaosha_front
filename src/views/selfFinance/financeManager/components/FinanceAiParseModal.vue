@@ -355,7 +355,7 @@ const processImageOcr = async (file: File) => {
 	ocrProgress.value = 0;
 	ocrStatusText.value = '启动 OCR 文字识别引擎...';
 
-	let worker: any = null;
+	let worker: Awaited<ReturnType<typeof createWorker>> | null = null;
 	try {
 		worker = await createWorker('chi_sim+eng', 1, {
 			logger: (m) => {

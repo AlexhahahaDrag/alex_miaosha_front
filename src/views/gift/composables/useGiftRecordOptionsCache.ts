@@ -38,22 +38,26 @@ export function useGiftRecordOptionsCache() {
 		warmupTask = (async () => {
 			cacheState.value.warming = true;
 			try {
-				const [eventRes, contactRes, orgMemberRes] = await Promise.all([
+				const [
+					{ code: eventCode, data: eventData },
+					{ code: contactCode, data: contactData },
+					{ code: orgMemberCode, data: orgMemberData },
+				] = await Promise.all([
 					getGiftEventList(),
 					getGiftPersonList({ personScope: 'CONTACT' }),
 					getGiftOrgMemberOptions(),
 				]);
 				cacheState.value.events =
-					eventRes.code === '200' && Array.isArray(eventRes.data)
-						? eventRes.data
+					eventCode === '200' && Array.isArray(eventData)
+						? eventData
 						: [];
 				cacheState.value.contacts =
-					contactRes.code === '200' && Array.isArray(contactRes.data)
-						? contactRes.data
+					contactCode === '200' && Array.isArray(contactData)
+						? contactData
 						: [];
 				cacheState.value.orgMembers =
-					orgMemberRes.code === '200' && Array.isArray(orgMemberRes.data)
-						? orgMemberRes.data
+					orgMemberCode === '200' && Array.isArray(orgMemberData)
+						? orgMemberData
 						: [];
 				cacheState.value.warmed = true;
 			} finally {
@@ -74,7 +78,8 @@ export function useGiftRecordOptionsCache() {
 			return undefined;
 		}
 		const self = cacheState.value.orgMembers.find(
-			(item) => item.bindUserId && String(item.bindUserId) === loginUserId,
+			(item: GiftPersonInfo) =>
+				item.bindUserId && String(item.bindUserId) === loginUserId,
 		);
 		return self?.id ? String(self.id) : undefined;
 	};

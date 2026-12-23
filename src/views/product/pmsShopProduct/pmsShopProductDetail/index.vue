@@ -445,8 +445,9 @@ const init = async () => {
 
 	if (!id) {
 		const dictRes = await dictPromise;
-		if (dictRes && String(dictRes.code) === '200' && dictRes.data?.length) {
-			sourceDictList.value = dictRes.data as DictInfo[];
+		const { code, data } = dictRes ?? { code: '', data: undefined };
+		if (String(code) === '200' && data?.length) {
+			sourceDictList.value = data as DictInfo[];
 		}
 		formState.value = {};
 		dayData.value = [];
@@ -457,22 +458,23 @@ const init = async () => {
 		dictPromise,
 		getPmsShopProductDetail(String(id)),
 	]);
-
-	if (dictRes && String(dictRes.code) === '200' && dictRes.data?.length) {
-		sourceDictList.value = dictRes.data as DictInfo[];
+	const { code: dictCode, data: dictData } = dictRes ?? { code: '', data: undefined };
+	if (String(dictCode) === '200' && dictData?.length) {
+		sourceDictList.value = dictData as DictInfo[];
 	}
 
-	if (String(detailRes.code) !== '200' || !detailRes.data) {
-		message.error(detailRes.message || '查询商品详情失败！');
+	const { code: detailCode, data: detailData, message: detailMessage } = detailRes;
+	if (String(detailCode) !== '200' || !detailData) {
+		message.error(detailMessage || '查询商品详情失败！');
 		return;
 	}
 
 	formState.value = {
-		...detailRes.data,
-		id: detailRes.data.id !== undefined ? String(detailRes.data.id) : undefined,
+		...detailData,
+		id: detailData.id !== undefined ? String(detailData.id) : undefined,
 		skuId:
-			detailRes.data.skuId !== undefined ?
-				String(detailRes.data.skuId)
+			detailData.skuId !== undefined ?
+				String(detailData.skuId)
 			:	undefined,
 	};
 

@@ -176,7 +176,7 @@ export function normalizeMessageIds<T>(input: T): T {
 		return input;
 	}
 	if (Array.isArray(input)) {
-		return input.map((item) => normalizeMessageIds(item)) as unknown as T;
+		return input.map((item: T) => normalizeMessageIds(item)) as unknown as T;
 	}
 	if (typeof input === 'object') {
 		const copy: Record<string, unknown> = {};

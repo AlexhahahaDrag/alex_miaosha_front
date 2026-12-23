@@ -324,9 +324,9 @@ const onAvatarUpload: UploadProps['customRequest'] = async (options) => {
 			file.preThumbnailUrl || file.preUrl || file.url || '',
 		);
 		if (!previewUrl) {
-			const detailRes = await getFileDetail(fileId);
-			if (detailRes.code === '200' && detailRes.data) {
-				const detail = detailRes.data as FileInfo;
+			const { code: detailCode, data: detailData } = await getFileDetail(fileId);
+			if (detailCode === '200' && detailData) {
+				const detail = detailData as FileInfo;
 				previewUrl = String(
 					detail.preThumbnailUrl || detail.preUrl || detail.url || '',
 				);

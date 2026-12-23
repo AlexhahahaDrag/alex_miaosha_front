@@ -113,7 +113,7 @@
 					<HistoryOutlined class="text-blue-600" />
 					<span class="table-title">储值卡交易流水明细</span>
 					<span class="count-pill">
-						共 {{ paginationInfo.total || 0 }} 笔
+						共 {{ pagination.total || 0 }} 笔
 					</span>
 				</div>
 
@@ -138,8 +138,8 @@
 				:columns="columns"
 				:data-source="transactions"
 				:loading="recordsLoading"
-				:row-key="(record: any) => String(record.id || record.orderNo || '')"
-				:pagination="paginationInfo"
+				:row-key="(record: PrepaidConsumeRecordTData) => String(record.id || record.orderNo || '')"
+				:pagination="pagination"
 				:scroll="{ x: 'max-content' }"
 				@change="handleTableChange"
 			>
@@ -231,7 +231,7 @@ import {
 	PayCircleOutlined,
 	HistoryOutlined,
 } from '@ant-design/icons-vue';
-import type { PageInfo } from '@/composables/usePagination';
+import type { PrepaidConsumeRecordTData } from '@/views/selfFinance/prepaidConsumeRecordT/config';
 import {
 	columns,
 	type IRechargeForm,
@@ -244,19 +244,15 @@ import { formatTime } from '@/utils/dayjs';
 import { formatAmount } from '@/utils/amountInfo';
 
 const cards = ref<PrepaidCardInfoTData[]>([]);
-const transactions = ref<any[]>([]);
+const transactions = ref<PrepaidConsumeRecordTData[]>([]);
 const cardsLoading = ref<boolean>(false);
 const recordsLoading = ref<boolean>(false);
 
 const selectedCardId = ref<string | null>(null);
 
-const paginationInfo = ref<any>({
-	pageNum: 1,
-	current: 1,
-	pageSize: 10,
-	total: 0,
-	showSizeChanger: true,
+const { pagination, handleTableChange, setTotal, resetPagination } = usePagination({
 	showTotal: (total: number) => `共 ${total} 条流水`,
+	onChange: () => getPrepaidConsumeRecordTPageInfo(),
 });
 
 const rechargeDialogOpen = ref<boolean>(false);
@@ -264,12 +260,12 @@ const currentCard = ref<IRechargeForm | null>(null);
 
 const totalCardBalance = computed(() => {
 	return (cards.value || []).reduce(
-		(sum, item) => sum + (Number(item.currentBalance) || 0),
+		(sum: number, item: PrepaidCardInfoTData) => sum + (Number(item.currentBalance) || 0),
 		0,
 	);
 });
 
-const isRechargeRecord = (record: any) => {
+const isRechargeRecord = (record?: PrepaidConsumeRecordTData) => {
 	if (record?.type === '充值' || record?.type === 'recharge') return true;
 	if (record?.type === '消费' || record?.type === 'consume') return false;
 	return Number(record?.amount || 0) < 0;
@@ -292,15 +288,13 @@ const handleCardClick = (card: PrepaidCardInfoTData) => {
 		return;
 	}
 	selectedCardId.value = nextId;
-	paginationInfo.value.pageNum = 1;
-	paginationInfo.value.current = 1;
+	resetPagination();
 	getPrepaidConsumeRecordTPageInfo();
 };
 
 const clearCardSelection = () => {
 	selectedCardId.value = null;
-	paginationInfo.value.pageNum = 1;
-	paginationInfo.value.current = 1;
+	resetPagination();
 	getPrepaidConsumeRecordTPageInfo();
 };
 
@@ -338,12 +332,12 @@ const getPrepaidConsumeRecordTPageInfo = async () => {
 			message: messageInfo,
 		} = await getPrepaidConsumeRecordTPage(
 			{ cardId: selectedCardId.value || undefined },
-			paginationInfo.value.pageNum,
-			paginationInfo.value.pageSize,
+			pagination.current,
+			pagination.pageSize,
 		);
 		if (code === '200') {
 			transactions.value = data?.records || [];
-			paginationInfo.value.total = data?.total ?? 0;
+			setTotal(data?.total ?? 0);
 		} else {
 			message.error(messageInfo || '获取交易记录失败');
 		}
@@ -364,13 +358,6 @@ const confirmRecharge = () => {
 
 const cancelRecharge = () => {
 	rechargeDialogOpen.value = false;
-};
-
-const handleTableChange = (pagination: PageInfo) => {
-	paginationInfo.value.pageNum = pagination.current;
-	paginationInfo.value.current = pagination.current;
-	paginationInfo.value.pageSize = pagination.pageSize;
-	getPrepaidConsumeRecordTPageInfo();
 };
 
 onMounted(() => {

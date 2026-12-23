@@ -62,20 +62,13 @@
 
 <script setup lang="ts">
 import { formatDate } from '@/utils/dayjs';
-import type { GiftEventInfo } from '@/views/gift/config';
+import type { GiftEventInfo, GiftQuickEventTag } from '@/views/gift/config';
 import GiftEventSelectorModal from '@/views/gift/components/gift-event-selector-modal/index.vue';
 
 const props = withDefaults(
 	defineProps<{
 		eventId?: string;
-		quickEventTags?: Array<{
-			id: string;
-			name: string;
-			eventType?: string;
-			eventTime?: string;
-			icon: string;
-			isEvent: boolean;
-		}>;
+		quickEventTags?: GiftQuickEventTag[];
 		selectedEventDetail?: GiftEventInfo | null;
 	}>(),
 	{
@@ -86,17 +79,17 @@ const props = withDefaults(
 );
 
 const emit = defineEmits<{
-	(e: 'select-tag', item: any): void;
+	(e: 'select-tag', item: GiftQuickEventTag): void;
 	(e: 'select-event', item: GiftEventInfo): void;
 }>();
 
 const eventSelectorOpen = ref<boolean>(false);
 
-const isSelectedQuickTag = (item: any) => {
+const isSelectedQuickTag = (item: GiftQuickEventTag) => {
 	return String(props.eventId) === String(item.id);
 };
 
-const selectQuickTag = (item: any) => {
+const selectQuickTag = (item: GiftQuickEventTag) => {
 	emit('select-tag', item);
 };
 

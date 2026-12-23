@@ -314,23 +314,25 @@ const goAnalysis = () => {
 const loadDashboard = async () => {
 	loading.value = true;
 	try {
-		const [summaryRes, personRes, trendRes, rankingRes, recordRes] =
-			await Promise.all([
-				getGiftRecordSummary(),
-				getGiftPersonSummary(),
-				getGiftAnalysisTrend(),
-				getGiftAnalysisPersonRanking(),
-				getGiftRecordPage({}, 1, 10),
-			]);
+		const [
+			{ code: summaryCode, data: summaryData },
+			{ code: personCode, data: personData },
+			{ code: trendCode, data: trendData },
+			{ code: rankingCode, data: rankingData },
+			{ code: recordCode, data: recordData },
+		] = await Promise.all([
+			getGiftRecordSummary(),
+			getGiftPersonSummary(),
+			getGiftAnalysisTrend(),
+			getGiftAnalysisPersonRanking(),
+			getGiftRecordPage({}, 1, 10),
+		]);
 
-		if (summaryRes.code === '200') summary.value = summaryRes.data || {};
-		if (personRes.code === '200')
-			personSummary.value = personRes.data || {};
-		if (trendRes.code === '200') trendRows.value = trendRes.data || [];
-		if (rankingRes.code === '200')
-			personRanking.value = rankingRes.data || [];
-		if (recordRes.code === '200')
-			records.value = recordRes.data?.records || [];
+		if (summaryCode === '200') summary.value = summaryData || {};
+		if (personCode === '200') personSummary.value = personData || {};
+		if (trendCode === '200') trendRows.value = trendData || [];
+		if (rankingCode === '200') personRanking.value = rankingData || [];
+		if (recordCode === '200') records.value = recordData?.records || [];
 	} catch (error) {
 		console.error('加载礼尚往来仪表盘失败', error);
 		message.error('礼尚往来数据加载失败');

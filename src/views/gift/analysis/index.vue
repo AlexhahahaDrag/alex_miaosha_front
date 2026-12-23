@@ -325,7 +325,11 @@ import { message } from 'ant-design-vue';
 import GiftAiInsightPanel from '@/views/gift/ai/GiftAiInsightPanel.vue';
 import { hasMeaningfulOverview } from '@/views/gift/ai/hasMeaningfulOverview';
 import { usePermission } from '@/composables/usePermission';
-import { loadEcharts, type EChartsType } from '@/utils/echarts/loadEcharts';
+import {
+	loadEcharts,
+	type ChartFormatterParams,
+	type EChartsType,
+} from '@/utils/echarts/loadEcharts';
 import GiftPersonDetailDrawer from './components/GiftPersonDetailDrawer.vue';
 import GiftCalendarHeatmap, { type DailyHeatmapItem } from './components/GiftCalendarHeatmap.vue';
 import GiftRelationshipGraph from './components/GiftRelationshipGraph.vue';
@@ -554,24 +558,29 @@ const renderTrendChart = async () => {
 		return;
 	}
 
-	const xData = source.map((item) => item.label || '-');
-	const receiveSeries = source.map((item) => Number(item.receiveAmount || 0));
-	const giveSeries = source.map((item) => Number(item.giveAmount || 0));
+	const xData = source.map((item: GiftAmountTrend) => item.label || '-');
+	const receiveSeries = source.map(
+		(item: GiftAmountTrend) => Number(item.receiveAmount || 0),
+	);
+	const giveSeries = source.map(
+		(item: GiftAmountTrend) => Number(item.giveAmount || 0),
+	);
 	const gapSeries = source.map(
-		(item) => Number(item.receiveAmount || 0) - Number(item.giveAmount || 0),
+		(item: GiftAmountTrend) =>
+			Number(item.receiveAmount || 0) - Number(item.giveAmount || 0),
 	);
 
 	const option = {
 		tooltip: {
 			trigger: 'axis',
 			axisPointer: { type: 'cross' },
-			formatter: (params: any) => {
+			formatter: (params: ChartFormatterParams) => {
 				if (!Array.isArray(params) || params.length === 0) return '';
-				const date = params[0].axisValue;
+				const date = String(params[0].axisValue ?? '');
 				let str = `<div style="font-weight:600;margin-bottom:4px;">${date}</div>`;
-				params.forEach((p: any) => {
+				params.forEach((p) => {
 					const val =
-						typeof p.value === 'number' ? p.value.toLocaleString() : p.value;
+						typeof p.value === 'number' ? p.value.toLocaleString() : String(p.value ?? '');
 					str += `<div style="display:flex;justify-content:space-between;gap:12px;font-size:12px;">
 						<span>${p.marker} ${p.seriesName}</span>
 						<strong>¥${val}</strong>
@@ -652,7 +661,12 @@ const renderRelationChart = async () => {
 
 	if (!relationChartInstance) {
 		relationChartInstance = echarts.init(relationChartRef.value);
-		relationChartInstance.on('click', (params: any) => {
+		/** 圈层分布饼图节点点击事件的最小形态 */
+		interface RelationClickEvent {
+			name?: string;
+			data?: { rawType?: string };
+		}
+		relationChartInstance.on('click', (params: RelationClickEvent) => {
 			if (params?.data?.rawType) {
 				matrixRelationFilter.value = params.data.rawType;
 				void loadBalanceMatrix();
@@ -780,24 +794,29 @@ const loadData = async () => {
 			period: period.value,
 			direction: directionParam.value,
 		};
-		const [overviewRes, trendRes, relationRes, eventRes, personRes] =
-			await Promise.all([
-				getGiftAnalysisOverview(analysisParams),
-				getGiftAnalysisTrend(analysisParams),
-				getGiftAnalysisRelationDistribution(),
-				getGiftAnalysisEventRanking(),
-				getGiftAnalysisPersonRanking(),
-			]);
-		if (assertOk(overviewRes.code, overviewRes.message))
-			overview.value = overviewRes.data || {};
-		if (assertOk(trendRes.code, trendRes.message))
-			trendRows.value = trendRes.data || [];
-		if (assertOk(relationRes.code, relationRes.message))
-			relationRows.value = relationRes.data || [];
-		if (assertOk(eventRes.code, eventRes.message))
-			eventRanking.value = eventRes.data || [];
-		if (assertOk(personRes.code, personRes.message))
-			personRanking.value = personRes.data || [];
+		const [
+			{ code: overviewCode, data: overviewData, message: overviewMessage },
+			{ code: trendCode, data: trendData, message: trendMessage },
+			{ code: relationCode, data: relationData, message: relationMessage },
+			{ code: eventCode, data: eventData, message: eventMessage },
+			{ code: personCode, data: personData, message: personMessage },
+		] = await Promise.all([
+			getGiftAnalysisOverview(analysisParams),
+			getGiftAnalysisTrend(analysisParams),
+			getGiftAnalysisRelationDistribution(),
+			getGiftAnalysisEventRanking(),
+			getGiftAnalysisPersonRanking(),
+		]);
+		if (assertOk(overviewCode, overviewMessage))
+			overview.value = overviewData || {};
+		if (assertOk(trendCode, trendMessage))
+			trendRows.value = trendData || [];
+		if (assertOk(relationCode, relationMessage))
+			relationRows.value = relationData || [];
+		if (assertOk(eventCode, eventMessage))
+			eventRanking.value = eventData || [];
+		if (assertOk(personCode, personMessage))
+			personRanking.value = personData || [];
 		await loadBalanceMatrix();
 		await nextTick();
 		void renderTrendChart();

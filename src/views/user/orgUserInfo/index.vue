@@ -299,9 +299,10 @@ const handleSave = async () => {
 		});
 
 		const results = await Promise.all(tasks);
-		const failed = results.find((result) => result.code !== '200');
+		const failed = results.find(({ code }) => code !== '200');
 		if (failed) {
-			message.error(failed.message || '保存失败！');
+			const { message: failMessage } = failed;
+			message.error(failMessage || '保存失败！');
 		} else {
 			message.success('保存成功！');
 		}

@@ -4,6 +4,7 @@
 
 <script setup lang="ts">
 import type { barItem } from '@/views/finance/shopFinanceAnalysis/chart/shopBar';
+import type { EChartsOption } from 'echarts';
 
 const props = defineProps({
 	config: {
@@ -54,7 +55,7 @@ const setOption = (data: any[]) => {
 				data: data[i],
 				name: yTitle ? yTitle[i] : '',
 				yAxisIndex: i,
-				showSymbol: 0,
+				showSymbol: false,
 			});
 		}
 		options.value = {
@@ -99,19 +100,19 @@ const chartOption = {
 		text: '',
 		left: 'center',
 	},
-	color: [] as string[],
-	tooltip: {} as object,
+	color: [],
+	tooltip: {},
 	xAxis: {
 		type: 'category',
 		boundaryGap: false,
-		data: [] as string[],
+		data: [],
 		axisTick: {
 			alignWithLabel: true,
 		},
 		name: '',
 	},
 	legend: {
-		data: [] as any[],
+		data: [],
 		icon: 'roundRect',
 		left: 'right',
 		itemHeight: 6,
@@ -133,8 +134,8 @@ const chartOption = {
 			name: '',
 		},
 	],
-	series: [] as any,
-} as any;
+	series: [],
+} satisfies EChartsOption;
 
 const getMax = (num: number) => {
 	if (num <= 5) {
@@ -161,7 +162,7 @@ const getMin = (num: number) => {
 	return getMin(num / 10) * 10;
 };
 
-const options = ref<any>(chartOption);
+const options = ref<EChartsOption>(chartOption);
 
 watch(
 	() => props.data,

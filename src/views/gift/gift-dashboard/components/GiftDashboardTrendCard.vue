@@ -38,7 +38,12 @@
 <script setup lang="ts">
 import { BarChartOutlined } from '@ant-design/icons-vue';
 import GiftEmptyState from '@/views/gift/gift-dashboard/components/GiftEmptyState.vue';
-import { loadEcharts, type EChartsType } from '@/utils/echarts/loadEcharts';
+import {
+	loadEcharts,
+	type ChartFormatterParams,
+	type EChartsType,
+} from '@/utils/echarts/loadEcharts';
+import type { EChartsOption } from 'echarts';
 import type { GiftAmountTrend } from '@/views/gift/config';
 import { money } from '@/views/gift/config';
 import { averageOf } from '@/views/gift/gift-dashboard/utils/metrics';
@@ -110,7 +115,7 @@ const renderTrendChart = async () => {
 	const receiveValues = rows.map((item) => Number(item.receiveAmount || 0));
 	const giveValues = rows.map((item) => Number(item.giveAmount || 0));
 
-	const option: any = {
+	const option: EChartsOption = {
 		animation: true,
 		animationDuration: 400,
 		legend: {
@@ -149,11 +154,11 @@ const renderTrendChart = async () => {
 				fontSize: 12,
 			},
 			extraCssText: 'box-shadow: 0 8px 24px rgba(0,0,0,0.3); z-index: 99999;',
-			formatter: (params: any) => {
-				if (!params || params.length === 0) return '';
+			formatter: (params: ChartFormatterParams) => {
+				if (!Array.isArray(params) || params.length === 0) return '';
 				const month = params[0].name;
-				const receiveItem = params.find((p: any) => p.seriesName === '收入');
-				const giveItem = params.find((p: any) => p.seriesName === '支出');
+				const receiveItem = params.find((p) => p.seriesName === '收入');
+				const giveItem = params.find((p) => p.seriesName === '支出');
 				const receive = Number(receiveItem?.value ?? 0);
 				const give = Number(giveItem?.value ?? 0);
 				const net = receive - give;
@@ -206,10 +211,11 @@ const renderTrendChart = async () => {
 			axisLabel: {
 				color: '#94a3b8',
 				fontSize: 11,
-				formatter: (val: number) => {
-					if (val >= 10000) return `¥${(val / 10000).toFixed(1)}w`;
-					if (val >= 1000) return `¥${(val / 1000).toFixed(0)}k`;
-					return `¥${val}`;
+				formatter: (val: string | number) => {
+					const num = Number(val);
+					if (num >= 10000) return `¥${(num / 10000).toFixed(1)}w`;
+					if (num >= 1000) return `¥${(num / 1000).toFixed(0)}k`;
+					return `¥${num}`;
 				},
 			},
 		},

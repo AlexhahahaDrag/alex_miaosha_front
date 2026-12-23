@@ -133,7 +133,7 @@ const userRoleTags = computed<DisplayRoleTag[]>(() => {
 		];
 	}
 
-	const rawList: any[] = [
+	const rawList: Array<{ roleCode?: string; roleName?: string }> = [
 		...(userInfo.value?.roleInfoVoList || []),
 		...(userStore.getPermissionContext?.roleList || []),
 		...(userStore.getRoleInfo ? [userStore.getRoleInfo] : []),

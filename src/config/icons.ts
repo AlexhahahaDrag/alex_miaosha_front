@@ -1,3 +1,5 @@
+import type { Component } from 'vue';
+
 import IconHome from '~icons/my-menu-svg/home';
 import IconAccountRecordInfo from '~icons/my-menu-svg/accountRecordInfo';
 import IconDict from '~icons/my-menu-svg/dict';
@@ -35,7 +37,7 @@ import IconSf from '~icons/my-finance-svg/waterCharge';
 import IconDf from '~icons/my-finance-svg/electricCharge';
 
 // 创建图标组件映射表;
-export const iconComponentMap: Record<string, any> = {
+export const iconComponentMap: Record<string, Component> = {
 	// 菜单图标
 	'menu-home': IconHome,
 	'menu-accountRecordInfo': IconAccountRecordInfo,
@@ -87,7 +89,7 @@ export const iconComponentMap: Record<string, any> = {
 /**
  * 常用菜单 icon 与 route.name 的别名规范映射表
  */
-const MENU_ICON_ALIAS: Record<string, any> = {
+const MENU_ICON_ALIAS: Record<string, Component> = {
 	home: IconHome,
 	dashboard: IconHome,
 	homeDashboard: IconHome,
@@ -138,7 +140,7 @@ const MENU_ICON_ALIAS: Record<string, any> = {
 export const resolveMenuIcon = (
 	iconName?: string,
 	menuKeyOrName?: string,
-): any => {
+): Component | null => {
 	// 1. 若提供了 iconName，先从别名表查找
 	if (iconName) {
 		const cleanIcon = iconName.trim();

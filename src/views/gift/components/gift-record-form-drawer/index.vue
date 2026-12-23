@@ -159,6 +159,8 @@ import {
 	type GiftRecordRecommendAmount,
 	type GiftEventInfo,
 	type GiftRecordAiParseVo,
+	type GiftContactDetailInfo,
+	type GiftQuickEventTag,
 } from '@/views/gift/config';
 import GiftRecordAiParsePanel from '@/views/gift/components/gift-record-form-drawer/components/GiftRecordAiParsePanel.vue';
 import GiftRecordEventField from './components/GiftRecordEventField.vue';
@@ -232,10 +234,10 @@ const handleAiParsed = (data: GiftRecordAiParseVo) => {
 	}
 };
 
-const recentEvents = ref<{ id: string; name: string; eventType?: string }[]>([]);
+const recentEvents = ref<GiftQuickEventTag[]>([]);
 const recentContacts = ref<{ id: string; name: string }[]>([]);
 const selectedEventDetail = ref<GiftEventInfo | null>(null);
-const selectedContactDetail = ref<any | null>(null);
+const selectedContactDetail = ref<GiftContactDetailInfo | null>(null);
 
 const familyMembersList = computed(() => {
 	const members = getOrgMembers() || [];
@@ -248,8 +250,8 @@ const familyMembersList = computed(() => {
 const loadRecentEvents = async () => {
 	try {
 		const { code, data } = await getGiftRecordPage({}, 1, 10);
-		const list: any[] = [];
-		const cList: any[] = [];
+		const list: GiftQuickEventTag[] = [];
+		const cList: Array<{ id: string; name: string }> = [];
 		if (code === '200' && data?.records) {
 			data.records.forEach((record) => {
 				if (record.eventId && record.eventName) {
@@ -307,13 +309,13 @@ const quickEventTags = computed(() => {
 		id: ev.id,
 		name: ev.name,
 		eventType: ev.eventType,
-		eventTime: (ev as any).eventTime,
+		eventTime: ev.eventTime,
 		icon: '📅',
 		isEvent: true,
 	}));
 });
 
-const selectQuickTag = (item: any) => {
+const selectQuickTag = (item: GiftQuickEventTag) => {
 	formInfo.value.eventId = item.id;
 	formInfo.value.eventType = item.eventType;
 	formInfo.value.eventOptionId = undefined;

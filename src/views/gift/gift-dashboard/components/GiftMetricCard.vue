@@ -35,7 +35,12 @@
 <script setup lang="ts">
 import type { Component } from 'vue';
 import { ArrowDownOutlined, ArrowUpOutlined } from '@ant-design/icons-vue';
-import { loadEcharts, type EChartsType } from '@/utils/echarts/loadEcharts';
+import {
+	loadEcharts,
+	type ChartFormatterParams,
+	type EChartsType,
+} from '@/utils/echarts/loadEcharts';
+import type { EChartsOption } from 'echarts';
 import type { TrendDirection } from '@/views/gift/gift-dashboard/utils/metrics';
 
 export interface SparklineData {
@@ -90,7 +95,7 @@ const renderChart = async () => {
 	const maxVal = Math.max(...data.values);
 	const padding = Math.max(1, (maxVal - minVal) * 0.1);
 
-	const option: any = {
+	const option: EChartsOption = {
 		animation: true,
 		animationDuration: 400,
 		grid: {
@@ -103,8 +108,18 @@ const renderChart = async () => {
 		tooltip: {
 			trigger: 'axis',
 			appendToBody: true,
-			position: (point: any, _params: any, _dom: any, _rect: any, size: any) => {
-				return [point[0] - size.viewSize[0] / 2, point[1] - size.viewSize[1] - 12];
+			position: (
+				point: [number, number],
+				_params: ChartFormatterParams,
+				_dom: HTMLElement,
+				_rect: unknown,
+				size: { contentSize: [number, number]; viewSize: [number, number] },
+			) => {
+				const pos: [number, number] = [
+					point[0] - size.viewSize[0] / 2,
+					point[1] - size.viewSize[1] - 12,
+				];
+				return pos;
 			},
 			axisPointer: {
 				type: 'line',
@@ -123,7 +138,8 @@ const renderChart = async () => {
 				fontSize: 12,
 			},
 			extraCssText: 'box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28); pointer-events: none; z-index: 99999;',
-			formatter: (params: any) => {
+			formatter: (params: ChartFormatterParams) => {
+				if (!Array.isArray(params)) return '';
 				const item = params[0];
 				if (!item) return '';
 				const rawVal = Number(item.value ?? 0);

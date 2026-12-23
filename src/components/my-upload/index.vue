@@ -43,7 +43,9 @@ const customImageRequest = async (info: any) => {
 	const formData = new FormData() as any;
 	formData.append('file', info.file);
 	let api = addFileManager;
-	let config: any = { type: props.fromSystem ? props.fromSystem : 'common' };
+	let config: { type: string; id?: string } = {
+		type: props.fromSystem ? props.fromSystem : 'common',
+	};
 	if (props.fileInfo?.id) {
 		api = editFileManager;
 		config.id = props.fileInfo.id;

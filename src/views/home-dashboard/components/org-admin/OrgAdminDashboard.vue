@@ -60,6 +60,8 @@ import {
 	getGiftRecordSummary,
 	getGiftAnalysisTrend,
 } from '@/views/gift/api';
+import type { GiftAmountTrend } from '@/views/gift/config';
+import type { AnalysisData } from '@/views/selfFinance/financeAnalysis/analysis';
 import { getFinanceSummary } from '@/views/selfFinance/financeManager/api';
 import {
 	getIncomeAndExpense,
@@ -137,9 +139,9 @@ const familyStats = ref<FamilyStats>({
 	balanceYoyTrend: '',
 });
 
-const cachedTrendData = ref<any[]>([]);
-const cachedCategoryData = ref<any[]>([]);
-const cachedMonthExpenseList = ref<any[]>([]);
+const cachedTrendData = ref<GiftAmountTrend[]>([]);
+const cachedCategoryData = ref<AnalysisData[]>([]);
+const cachedMonthExpenseList = ref<AnalysisData[]>([]);
 
 const loadDashboardMetrics = async () => {
 	// 如果是机构管理员，优先拉取后端机构大盘真实指标

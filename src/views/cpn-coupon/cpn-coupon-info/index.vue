@@ -306,13 +306,13 @@ const searchInfo = ref<CpnCouponInfoData>({
 
 const totalRemainingQuantity = computed(() => {
 	return (dataSource.value || []).reduce(
-		(sum, item) => sum + (Number(item.remainingQuantity) || 0),
+		(sum: number, item: CpnCouponInfoData) => sum + (Number(item.remainingQuantity) || 0),
 		0,
 	);
 });
 
 const paidCouponCount = computed(() => {
-	return (dataSource.value || []).filter((item) => item.paymentStatus === 1)
+	return (dataSource.value || []).filter((item: CpnCouponInfoData) => item.paymentStatus === 1)
 		.length;
 });
 

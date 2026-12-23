@@ -303,17 +303,18 @@ const drawerSubtitle = computed(() => {
 	return isReadonly.value ? '只读浏览模式' : '配置字典键值、分类归属与排序权重';
 });
 
-const handleOk = () => {
+const handleOk = async () => {
 	if (isReadonly.value) {
 		handleCancel();
 		return;
 	}
-	formRef.value
-		?.validate()
-		.then(() => {
-			saveDict();
-		})
-		.catch(() => {});
+	if (!formRef.value) return;
+	try {
+		await formRef.value.validate();
+	} catch {
+		return;
+	}
+	await saveDict();
 };
 
 const handleCancel = () => {

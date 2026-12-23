@@ -60,7 +60,7 @@ export function deletePrepaidCardInfoT(
 }
 
 export function consumeAndRecharge(
-	params: any,
+	params: Record<string, unknown>,
 ): Promise<ResponseBody<PrepaidCardInfoTData>> {
 	return postData(
 		baseService.finance +

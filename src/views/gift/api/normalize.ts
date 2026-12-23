@@ -27,7 +27,7 @@ export function shouldNormalizeGiftId(key: string): boolean {
  */
 export function normalizeGiftIds<T>(value: T): T {
 	if (Array.isArray(value)) {
-		return value.map((item) => normalizeGiftIds(item)) as T;
+		return value.map((item: T) => normalizeGiftIds(item)) as T;
 	}
 	if (!value || typeof value !== 'object') {
 		return value;

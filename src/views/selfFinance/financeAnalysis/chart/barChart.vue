@@ -20,6 +20,7 @@
 
 <script setup lang="ts">
 import { Empty } from 'ant-design-vue';
+import type { ChartFormatterParams } from '@/utils/echarts/loadEcharts';
 import type { barItem } from '@/views/selfFinance/financeAnalysis/chart/bar';
 
 const simpleImage = Empty.PRESENTED_IMAGE_SIMPLE;
@@ -85,9 +86,9 @@ const options = computed(() => {
 					type: 'dashed',
 				},
 			},
-			formatter: (params: any[]) => {
-				if (!params?.length) return '';
-				const title = params[0]?.axisValue || '';
+			formatter: (params: ChartFormatterParams) => {
+				if (!Array.isArray(params) || params.length === 0) return '';
+				const title = String(params[0]?.axisValue ?? '');
 				let res = `<div style="font-weight:600;margin-bottom:6px;color:#0f172a;">${title}</div>`;
 				let inc = 0;
 				let exp = 0;
@@ -101,8 +102,8 @@ const options = computed(() => {
 						<span>${p.marker} ${p.seriesName}:</span>
 						<b>¥${formatted}</b>
 					</div>`;
-					if (p.seriesName.includes('收入')) inc = val;
-					if (p.seriesName.includes('支出')) exp = val;
+					if (p.seriesName?.includes('收入')) inc = val;
+					if (p.seriesName?.includes('支出')) exp = val;
 				});
 				const net = inc - exp;
 				const netFormatted = Math.abs(net).toLocaleString(undefined, {

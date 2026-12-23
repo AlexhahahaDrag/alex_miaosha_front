@@ -77,6 +77,7 @@
 
 <script setup lang="ts">
 import type { Rule } from 'ant-design-vue/es/form';
+import type { GiftContactDetailInfo } from '@/views/gift/config';
 import { useGiftRelationOptions } from '@/composables/useGiftRelationOptions';
 
 const externalPersonIdModel = defineModel<string>('externalPersonId');
@@ -88,7 +89,7 @@ const props = withDefaults(
 		contactRules?: Rule[];
 		orgMemberRules?: Rule[];
 		recentContacts?: Array<{ id: string; name: string }>;
-		selectedContactDetail?: any | null;
+		selectedContactDetail?: GiftContactDetailInfo | null;
 		familyMembersList?: Array<{ id: string; name: string }>;
 		selfPersonId?: string;
 	}>(),

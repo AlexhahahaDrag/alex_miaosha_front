@@ -7,6 +7,7 @@ import { message } from 'ant-design-vue';
 import { refreshRouter } from '@/router';
 import type { UserInfo } from '@/types/store';
 import type { RoleInfoData } from '@/views/user/roleInfo/config';
+import type { OrgInfoData } from '@/views/user/orgInfo/config';
 import { normalizePermissionContext } from '@/utils/permission';
 import type { PermissionContext } from '@/utils/permission';
 
@@ -16,12 +17,12 @@ export const useUserStore = defineStore(
 		const userInfo = ref<UserInfo | null>(null);
 		const token = ref<string | undefined>(undefined);
 		const refreshToken = ref<string | undefined>(undefined);
-		const roleList = ref<any[]>([]);
+		const roleList = ref<RoleInfoData[]>([]);
 		const sessionTimeout = ref<boolean>(false);
 		const lastUpdateTime = ref<number>(0);
 		const menuInfo = ref<MenuInfoData[] | null>(null);
 		const hasMenu = ref<boolean>(false);
-		const orgInfo = ref<any>(null);
+		const orgInfo = ref<OrgInfoData | null>(null);
 		const roleInfo = ref<RoleInfoData | null>(null);
 		const permissionContext = ref<PermissionContext | null>(null);
 
@@ -63,7 +64,7 @@ export const useUserStore = defineStore(
 			return roleInfo.value || getAuthInfo('roleInfo');
 		});
 
-		const getOrgInfo = computed((): any => {
+		const getOrgInfo = computed((): OrgInfoData | null => {
 			return orgInfo.value || getAuthInfo('orgInfo');
 		});
 
@@ -97,18 +98,18 @@ export const useUserStore = defineStore(
 		}
 
 		//设置用户信息
-		function setUserInfo(admin: any) {
+		function setUserInfo(admin: UserInfo) {
 			userInfo.value = admin;
 			localStorage.setItem('userInfo', JSON.stringify(userInfo.value));
 		}
 
-		function setRoleInfo(info: any) {
+		function setRoleInfo(info: RoleInfoData | null) {
 			roleInfo.value = info;
 			localStorage.setItem('roleInfo', JSON.stringify(roleInfo.value));
 		}
 
-		function setOrgInfo(info: any) {
-			orgInfo.value = info;
+		function setOrgInfo(info: OrgInfoData | null | undefined) {
+			orgInfo.value = info ?? null;
 			localStorage.setItem('orgInfo', JSON.stringify(orgInfo.value));
 		}
 
@@ -140,8 +141,15 @@ export const useUserStore = defineStore(
 					} = data;
 					console.log('【登录响应 - 个人信息 admin】:', admin);
 					const normalizedContext = normalizePermissionContext(admin);
-					// save userInfo
-					setUserInfo(admin);
+					// save userInfo（LoginAdminData 缺少 UserInfo 必需字段，登录边界归一化补齐）
+					setUserInfo({
+						...admin,
+						userId: admin.id ?? '',
+						username: admin.username ?? '',
+						nickName: admin.nickName ?? '',
+						avatar: admin.avatar ?? admin.avatarUrl ?? '',
+						roles: [],
+					} as UserInfo);
 					// save token
 					setToken(tokenVal);
 					setRefreshToken(refreshTokenVal);
