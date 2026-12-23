@@ -435,8 +435,8 @@ const init = async () => {
 defineExpose({ handleOk, handleCancel });
 
 watch(
-	() => modelInfo.value.open,
-	(newVal) => {
+	() => Boolean(modelInfo.value.open),
+	(newVal: boolean) => {
 		if (newVal) {
 			init();
 		}

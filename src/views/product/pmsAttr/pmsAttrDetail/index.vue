@@ -359,8 +359,8 @@ const init = async () => {
 };
 
 watch(
-	() => drawerOpen.value,
-	(newVal) => {
+	() => Boolean(drawerOpen.value),
+	(newVal: boolean) => {
 		if (newVal) {
 			init();
 		}

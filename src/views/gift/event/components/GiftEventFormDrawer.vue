@@ -102,7 +102,7 @@ const { eventTypeSelectOptions, mapEventTypeToFormFields } =
 
 watch(
 	() => open.value,
-	(val) => {
+	(val: boolean) => {
 		if (val) {
 			const mapped = props.record ? mapEventTypeToFormFields(props.record) : {};
 			if (mapped.eventTime) {

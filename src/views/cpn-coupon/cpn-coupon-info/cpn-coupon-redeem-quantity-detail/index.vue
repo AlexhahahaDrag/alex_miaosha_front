@@ -241,8 +241,8 @@ const initDetail = () => {
 };
 
 watch(
-	() => drawerOpen.value,
-	(newVal) => {
+	() => Boolean(drawerOpen.value),
+	(newVal: boolean) => {
 		if (newVal) {
 			initDetail();
 		}

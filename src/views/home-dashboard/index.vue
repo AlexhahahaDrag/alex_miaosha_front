@@ -88,7 +88,7 @@ const currentActiveRole = ref<DashboardRoleType>(actualRoleType.value);
 // 当真实身份变化时（如重新登录、切账号）同步保持更新
 watch(
 	actualRoleType,
-	(val) => {
+	(val: DashboardRoleType) => {
 		if (val && val !== currentActiveRole.value) {
 			currentActiveRole.value = val;
 		}

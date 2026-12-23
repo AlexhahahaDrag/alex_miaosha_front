@@ -118,8 +118,8 @@ const getBase6412 = (file: File) => {
 };
 
 const previewVisible = ref<boolean>(false);
-const previewImage = ref('');
-const previewTitle = ref('');
+const previewImage = ref<string>('');
+const previewTitle = ref<string>('');
 const props = defineProps<Props>();
 // const imageTypeList = ['bmp', 'jpg', 'png', 'tif', 'gif', 'pcx', 'tga', 'exif', 'fpx', 'svg', 'psd', 'cdr', 'pcd', 'dxf', 'ufo', 'eps', 'ai', 'raw', 'WMF', 'webp', 'avif', 'apng'];
 const fileList = ref<UploadProps['fileList']>([]);

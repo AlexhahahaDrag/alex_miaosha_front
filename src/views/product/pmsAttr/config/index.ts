@@ -113,6 +113,3 @@ export interface DataItem {
 	catelogId: string;
 	showDesc: number;
 }
-
-export const labelCol: { span: number } = { span: 5 };
-export const wrapperCol: { span: number } = { span: 19 };

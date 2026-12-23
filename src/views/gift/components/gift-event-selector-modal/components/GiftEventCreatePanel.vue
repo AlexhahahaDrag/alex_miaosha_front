@@ -71,6 +71,7 @@
 
 <script setup lang="ts">
 import { message } from 'ant-design-vue';
+import type { FormInstance } from 'ant-design-vue';
 import { formatDate, formatTime } from '@/utils/dayjs';
 import { addGiftEvent } from '@/views/gift/api';
 import type { GiftEventInfo } from '@/views/gift/config';
@@ -84,7 +85,7 @@ const emit = defineEmits<{
 	(e: 'cancel'): void;
 }>();
 
-const formRef = ref();
+const formRef = ref<FormInstance>();
 const creating = ref<boolean>(false);
 const createForm = ref<GiftEventInfo>({
 	eventName: '',

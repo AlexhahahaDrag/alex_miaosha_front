@@ -341,10 +341,10 @@ interface ChatMessage {
 	};
 }
 
-const visible = ref(false);
-const inputContent = ref('');
-const loading = ref(false);
-const activeEngineName = ref('DeepSeek / 本地双路由');
+const visible = ref<boolean>(false);
+const inputContent = ref<string>('');
+const loading = ref<boolean>(false);
+const activeEngineName = ref<string>('DeepSeek / 本地双路由');
 const messagesContainerRef = ref<HTMLDivElement | null>(null);
 
 const quickPrompts = [

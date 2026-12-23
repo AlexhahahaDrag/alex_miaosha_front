@@ -233,6 +233,8 @@ import { storeToRefs } from 'pinia';
 import ThemeSetting from './components/ThemeSetting.vue';
 import MessageCenterDrawer from './components/MessageCenterDrawer.vue';
 import type { Rule } from 'ant-design-vue/es/form';
+import type { FormInstance } from 'ant-design-vue';
+import type { UserInfo } from '@/types/store';
 
 // 响应式数据
 const userStore = useUserStore();
@@ -316,7 +318,7 @@ const ensureAvatarLoaded = async () => {
 
 watch(
 	() => userInfo.value,
-	(val) => {
+	(val: UserInfo | null) => {
 		if (val && (val.id || val.userId)) {
 			ensureAvatarLoaded();
 		}
@@ -395,8 +397,14 @@ const openGithub = () => {
 // 修改密码弹窗逻辑
 const pwdModalVisible = ref<boolean>(false);
 const pwdLoading = ref<boolean>(false);
-const pwdFormRef = ref();
-const pwdForm = ref({
+const pwdFormRef = ref<FormInstance>();
+interface PwdFormState {
+	oldPassword: string;
+	newPassword: string;
+	confirmPassword: string;
+}
+
+const pwdForm = ref<PwdFormState>({
 	oldPassword: '',
 	newPassword: '',
 	confirmPassword: '',

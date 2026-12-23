@@ -182,11 +182,11 @@ const visible = computed({
 	set: (val: boolean) => emit('update:open', val),
 });
 
-const loading = ref(false);
+const loading = ref<boolean>(false);
 const records = ref<GiftRecordInfo[]>([]);
 const printStyle = ref<'traditional' | 'modern'>('traditional');
-const showChineseAmount = ref(true);
-const highlightLargeAmount = ref(true);
+const showChineseAmount = ref<boolean>(true);
+const highlightLargeAmount = ref<boolean>(true);
 
 const modalTitle = computed(() => {
 	return `礼簿台账打印预览 - ${props.eventInfo?.eventName || '办宴事件'}`;

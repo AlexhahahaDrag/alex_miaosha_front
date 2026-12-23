@@ -140,7 +140,13 @@ import {
 const CACHE_KEY_STATS = 'user_dashboard_stats';
 const CACHE_KEY_TREND = 'user_dashboard_trend';
 
-const personalStats = ref({
+interface PersonalStats {
+	recordCount: number;
+	receivedAmount: number;
+	sentAmount: number;
+}
+
+const personalStats = ref<PersonalStats>({
 	recordCount: 0,
 	receivedAmount: 0,
 	sentAmount: 0,

@@ -476,7 +476,7 @@ const remove = async (id: string) => {
 
 const route = useRoute();
 
-const activeTab = ref('instances');
+const activeTab = ref<string>('instances');
 const optionEditing = ref<boolean>(false);
 const editingOption = ref<Partial<GiftEventTypeOptionItem>>({});
 

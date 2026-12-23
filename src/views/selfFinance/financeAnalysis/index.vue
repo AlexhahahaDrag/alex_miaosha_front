@@ -385,6 +385,7 @@ import { useUserInfo } from '@/composables/useUserInfo';
 import BarChart from '@/views/selfFinance/financeAnalysis/chart/barChart.vue';
 import FinanceAnalysisBudgetCard from '@/views/selfFinance/financeAnalysis/components/FinanceAnalysisBudgetCard.vue';
 import FinanceBudgetModal from '@/views/selfFinance/financeManager/finance-budget-modal/index.vue';
+import { formatAmount } from '@/utils/amountInfo';
 
 const router = useRouter();
 
@@ -489,23 +490,6 @@ const formatTrend = (trend: string | undefined, defaultPrefix: string) => {
 	return `${defaultPrefix} ${trend} ${arrow}`.trim();
 };
 
-const formatAmount = (
-	val: BigNumber | number | string | undefined | null,
-) => {
-	if (val === undefined || val === null) return '0.00';
-	let num: number;
-	if (typeof val === 'number') {
-		num = val;
-	} else if (typeof val === 'string') {
-		num = Number(val) || 0;
-	} else {
-		num = val.toNumber() || 0;
-	}
-	return num.toLocaleString(undefined, {
-		minimumFractionDigits: 2,
-		maximumFractionDigits: 2,
-	});
-};
 
 const formatShortDate = (date?: string | Dayjs) => {
 	if (!date) return '-';

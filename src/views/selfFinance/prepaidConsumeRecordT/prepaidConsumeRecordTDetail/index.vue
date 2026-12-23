@@ -244,8 +244,8 @@ const init = async (): Promise<void> => {
 };
 
 watch(
-	() => open.value,
-	(newVal) => {
+	() => Boolean(open.value),
+	(newVal: boolean) => {
 		if (newVal) {
 			init();
 		}

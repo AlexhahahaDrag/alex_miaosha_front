@@ -64,6 +64,3 @@ export interface DictInfo {
 	isValid?: number | string;
 	operateTime?: string;
 }
-
-export const labelCol: { span: number } = { span: 5 };
-export const wrapperCol: { span: number } = { span: 19 };

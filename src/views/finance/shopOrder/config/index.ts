@@ -81,6 +81,3 @@ export const DEFAULT_VALID_OPTIONS = [
 	{ typeCode: '1', typeName: '有效' },
 	{ typeCode: '0', typeName: '失效' },
 ];
-
-export const labelCol: { span: number } = { span: 5 };
-export const wrapperCol: { span: number } = { span: 19 };

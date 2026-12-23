@@ -75,9 +75,6 @@ export interface CpnCouponInfoData {
 	onlyValidAndNotFullyRedeemed?: boolean | null;
 }
 
-export const labelCol = ref({ span: 5 });
-export const wrapperCol = ref({ span: 19 });
-
 export const labelMap = ref<Record<string, { name: string; label: string }>>({
 	couponName: { name: 'couponName', label: '消费券名称' },
 	totalQuantity: { name: 'totalQuantity', label: '发行总数量' },

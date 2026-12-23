@@ -327,16 +327,16 @@ const emit = defineEmits<{
 }>();
 
 const scene = ref<UniversalFinanceAiParseReq['scene']>('AUTO_DETECT');
-const inputText = ref('');
-const parsing = ref(false);
+const inputText = ref<string>('');
+const parsing = ref<boolean>(false);
 const stageStatus = ref<UniversalFinanceAiStageVo | null>(null);
 const parsedResult = ref<UniversalFinanceAiParseVo | null>(null);
 
 // 附件管理与 OCR 状态
 const attachments = ref<UploadedAttachment[]>([]);
-const ocrLoading = ref(false);
-const ocrProgress = ref(0);
-const ocrStatusText = ref('');
+const ocrLoading = ref<boolean>(false);
+const ocrProgress = ref<number>(0);
+const ocrStatusText = ref<string>('');
 
 const applyExample = (ex: string) => {
 	inputText.value = ex;

@@ -64,6 +64,3 @@ export interface AccountRecordInfo {
 	infoDateStart?: Dayjs | string;
 	infoDateEnd?: Dayjs | string;
 }
-
-export const labelCol: { span: number } = { span: 5 };
-export const wrapperCol: { span: number } = { span: 19 };

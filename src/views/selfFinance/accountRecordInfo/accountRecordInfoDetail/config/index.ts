@@ -27,8 +27,4 @@ const rulesRef: Record<string, Rule[]> = {
 	],
 };
 
-const labelCol = ref({ span: 5 });
-
-const wrapperCol = ref({ span: 19 });
-
-export { labelCol, wrapperCol, rulesRef };
+export { rulesRef };

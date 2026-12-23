@@ -110,7 +110,7 @@ const emit = defineEmits<{
 }>();
 
 const records = ref<GiftRecordInfo[]>([]);
-const loadingRecords = ref(false);
+const loadingRecords = ref<boolean>(false);
 
 const drawerTitle = computed(() => {
 	if (!props.person) return '亲友往来明细';

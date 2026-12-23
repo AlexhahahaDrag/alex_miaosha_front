@@ -920,7 +920,7 @@ const initBudgetModal = async () => {
 
 watch(
 	open,
-	(val) => {
+	(val: boolean) => {
 		if (val) {
 			initBudgetModal();
 		}

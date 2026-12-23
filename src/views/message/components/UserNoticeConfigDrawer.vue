@@ -333,7 +333,7 @@ const handleToggle = async (
 
 watch(
 	() => props.open,
-	(val) => {
+	(val: boolean) => {
 		if (val && allConfigs.value.length === 0) {
 			loadConfigs();
 		}

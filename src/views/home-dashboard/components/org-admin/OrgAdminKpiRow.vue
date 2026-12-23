@@ -28,16 +28,16 @@
 						<span class="kpi-currency" v-if="isFamilyContext">¥</span>
 						<span class="kpi-number">{{
 							isFamilyContext ?
-								formatMoney(familyStats.totalExpense)
+								formatAmount(familyStats.totalExpense)
 							:	orgStats.memberCount
 						}}</span>
 						<span class="kpi-unit" v-if="!isFamilyContext">人</span>
 					</div>
 					<div class="kpi-bottom-row" v-if="isFamilyContext">
 						<div class="kpi-breakdown-capsule">
-							<span>日常 ¥{{ formatMoney(familyStats.dailyExpense) }}</span>
+							<span>日常 ¥{{ formatAmount(familyStats.dailyExpense) }}</span>
 							<span class="dot-divider">·</span>
-							<span>随礼 ¥{{ formatMoney(familyStats.giftExpense) }}</span>
+							<span>随礼 ¥{{ formatAmount(familyStats.giftExpense) }}</span>
 						</div>
 						<a-tooltip
 							v-if="familyStats.expenseMomTrend"
@@ -94,16 +94,16 @@
 						<span class="kpi-currency" v-if="isFamilyContext">¥</span>
 						<span class="kpi-number">{{
 							isFamilyContext ?
-								formatMoney(familyStats.totalIncome)
+								formatAmount(familyStats.totalIncome)
 							:	orgStats.productCount
 						}}</span>
 						<span class="kpi-unit" v-if="!isFamilyContext">件</span>
 					</div>
 					<div class="kpi-bottom-row" v-if="isFamilyContext">
 						<div class="kpi-breakdown-capsule">
-							<span>日常 ¥{{ formatMoney(familyStats.dailyIncome) }}</span>
+							<span>日常 ¥{{ formatAmount(familyStats.dailyIncome) }}</span>
 							<span class="dot-divider">·</span>
-							<span>收礼 ¥{{ formatMoney(familyStats.giftIncome) }}</span>
+							<span>收礼 ¥{{ formatAmount(familyStats.giftIncome) }}</span>
 						</div>
 						<a-tooltip
 							v-if="familyStats.incomeMomTrend"
@@ -172,7 +172,7 @@
 						>
 							{{
 								isFamilyContext ?
-									formatMoney(familyStats.netBalance)
+									formatAmount(familyStats.netBalance)
 								:	orgStats.monthlySales.toLocaleString()
 							}}
 						</span>
@@ -189,7 +189,7 @@
 							>
 							<span v-else
 								>当月超支 ¥{{
-									formatMoney(Math.abs(familyStats.netBalance))
+									formatAmount(Math.abs(familyStats.netBalance))
 								}}</span
 							>
 						</div>
@@ -285,6 +285,7 @@ import {
 	RiseOutlined,
 	WalletOutlined,
 } from '@ant-design/icons-vue';
+import { formatAmount } from '@/utils/amountInfo';
 
 interface OrgStats {
 	memberCount: number;
@@ -336,18 +337,6 @@ const isTrendGood = (type: 'expense' | 'income', trend?: string) => {
 		return isNeg;
 	}
 	return !isNeg;
-};
-
-const formatMoney = (
-	val: number | string | undefined,
-	decimals = 2,
-): string => {
-	const num = Number(val);
-	if (isNaN(num)) return '0.00';
-	return num.toLocaleString('zh-CN', {
-		minimumFractionDigits: decimals,
-		maximumFractionDigits: decimals,
-	});
 };
 
 const navigateTo = (path: string, query?: Record<string, string>) => {

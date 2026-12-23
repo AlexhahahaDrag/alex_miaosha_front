@@ -246,7 +246,7 @@ const formRef = ref<FormInstance>();
 const loading = ref<boolean>(false);
 const pageLoading = ref<boolean>(false);
 const uploadingAvatar = ref<boolean>(false);
-const avatarPreviewUrl = ref('');
+const avatarPreviewUrl = ref<string>('');
 const formState = ref<GiftPersonFormState>({});
 const profile = ref<GiftPersonProfile>({});
 

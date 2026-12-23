@@ -452,7 +452,7 @@ const { getDictByType } = useDictInfo('gender,is_valid');
 
 const loading = ref<boolean>(false);
 const pageLoading = ref<boolean>(false);
-const errorText = ref('');
+const errorText = ref<string>('');
 const formState = ref<UserManagerInfo>({});
 const formRef = ref<FormInstance>();
 const genderList = computed(() => getDictByType('gender'));
@@ -460,7 +460,7 @@ const validList = computed(() => getDictByType('is_valid'));
 const orgTreeList = ref<OrgInfoData[]>([]);
 const roleOptions = ref<RoleInfoData[]>([]);
 const fileInfo = ref<FileInfo>({});
-const fromSystem = ref('user');
+const fromSystem = ref<string>('user');
 const drawerLoading = computed(() => loading.value || pageLoading.value);
 
 // 递归标准化机构树节点（同时注入 id/value 与 label/title/orgName，保证各种模式下的名称回显）
@@ -807,8 +807,8 @@ const init = async () => {
 };
 
 watch(
-	() => modelInfo.value.open,
-	(newVal) => {
+	() => Boolean(modelInfo.value.open),
+	(newVal: boolean) => {
 		if (newVal) {
 			init();
 		}

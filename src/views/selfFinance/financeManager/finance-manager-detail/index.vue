@@ -591,7 +591,7 @@ const attachedFiles = ref<
 	Array<{ id?: string; name?: string; url?: string; preUrl?: string }>
 >([]);
 
-const aiModalVisible = ref(false);
+const aiModalVisible = ref<boolean>(false);
 const openAiModal = () => {
 	aiModalVisible.value = true;
 };
@@ -862,8 +862,8 @@ const initDetail = async (modalData: ModelInfo | undefined) => {
 };
 
 watch(
-	() => modelInfo.value.open,
-	(newVal) => {
+	() => Boolean(modelInfo.value.open),
+	(newVal: boolean) => {
 		if (newVal) {
 			initDetail(modelInfo.value);
 			fetchPresetCategories();

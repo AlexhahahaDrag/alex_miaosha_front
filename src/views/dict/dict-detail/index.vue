@@ -366,8 +366,8 @@ const init = async () => {
 };
 
 watch(
-	() => modelInfo.value.open,
-	(newVal) => {
+	() => Boolean(modelInfo.value.open),
+	(newVal: boolean) => {
 		if (newVal) {
 			init();
 		}

@@ -511,7 +511,7 @@ const exportMatrix = async () => {
 	}
 };
 
-const personDetailOpen = ref(false);
+const personDetailOpen = ref<boolean>(false);
 const selectedPersonForDetail = ref<GiftPersonBalance | null>(null);
 
 

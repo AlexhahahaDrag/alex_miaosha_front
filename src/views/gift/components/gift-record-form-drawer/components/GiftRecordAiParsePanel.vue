@@ -47,7 +47,7 @@ const emit = defineEmits<{
 	(e: 'parsed', data: GiftRecordAiParseVo): void;
 }>();
 
-const aiText = ref('');
+const aiText = ref<string>('');
 const aiLoading = ref<boolean>(false);
 
 const handleAiParse = async () => {

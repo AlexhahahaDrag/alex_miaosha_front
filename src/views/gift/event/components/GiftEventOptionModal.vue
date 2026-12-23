@@ -67,7 +67,7 @@ const formState = ref<Partial<GiftEventTypeOptionItem>>({});
 
 watch(
 	() => open.value,
-	(val) => {
+	(val: boolean) => {
 		if (val && props.optionData) {
 			formState.value = { ...props.optionData };
 		}

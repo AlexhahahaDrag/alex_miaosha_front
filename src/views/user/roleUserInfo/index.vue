@@ -183,8 +183,8 @@ const selectedRoleOrgNames = computed(() => {
 const initialAssignedUserIds = ref<string[]>([]);
 const draftAssignedUserIds = ref<string[]>([]);
 
-const availableKeyword = ref('');
-const assignedKeyword = ref('');
+const availableKeyword = ref<string>('');
+const assignedKeyword = ref<string>('');
 const selectedAvailableKeys = ref<string[]>([]);
 const selectedAssignedKeys = ref<string[]>([]);
 

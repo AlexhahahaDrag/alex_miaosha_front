@@ -157,7 +157,7 @@ const chartOption = {
 	series: [] as any,
 };
 
-const options = ref(chartOption);
+const options = ref<any>(chartOption);
 
 watch(
 	() => props.data,

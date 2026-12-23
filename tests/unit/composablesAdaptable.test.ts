@@ -23,7 +23,7 @@ describe('PC 端业务 Composables 现代化与多态入参测试 (vuejs-skills)
 		});
 
 		it('支持 Vue Ref<string> 响应式多态传参', () => {
-			const eventTypeRef = ref('BIRTH');
+			const eventTypeRef = ref<string>('BIRTH');
 			expect(isPresetEventType(eventTypeRef)).toBe(true);
 			expect(eventLabel(eventTypeRef)).toBe('满月');
 
@@ -50,7 +50,7 @@ describe('PC 端业务 Composables 现代化与多态入参测试 (vuejs-skills)
 		});
 
 		it('支持 Ref 响应式传参并正确取值', () => {
-			const relRef = ref('COLLEAGUE');
+			const relRef = ref<string>('COLLEAGUE');
 			expect(isPresetRelationType(relRef)).toBe(true);
 			expect(relationLabel(relRef)).toBe('同事');
 

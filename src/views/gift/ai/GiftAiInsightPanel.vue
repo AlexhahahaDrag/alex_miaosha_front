@@ -69,9 +69,9 @@ const props = withDefaults(
 );
 
 const loading = ref<boolean>(false);
-const error = ref('');
-const summary = ref('');
-const streamText = ref('');
+const error = ref<string>('');
+const summary = ref<string>('');
+const streamText = ref<string>('');
 const keyPoints = ref<string[]>([]);
 
 let abortController: AbortController | null = null;

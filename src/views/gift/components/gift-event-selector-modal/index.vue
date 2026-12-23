@@ -296,7 +296,7 @@ const PRESET_NAMES: Record<string, string> = {
 const loading = ref<boolean>(false);
 const createPanelRef = ref<{ resetForm: () => void } | null>(null);
 const showCreateForm = ref<boolean>(false);
-const searchKey = ref('');
+const searchKey = ref<string>('');
 const statusFilter = ref<'ALL' | 'UPCOMING' | 'FINISHED'>('ALL');
 const categoryFilter = ref<string | undefined>(undefined);
 
@@ -304,9 +304,9 @@ const eventsList = ref<GiftEventBusinessInfo[]>([]);
 const personMap = ref<Record<string, string>>({});
 const selectedEvent = ref<GiftEventBusinessInfo | null>(null);
 
-const total = ref(0);
-const current = ref(1);
-const pageSize = ref(10);
+const total = ref<number>(0);
+const current = ref<number>(1);
+const pageSize = ref<number>(10);
 
 // 加载联系人映射
 const loadPersons = async () => {

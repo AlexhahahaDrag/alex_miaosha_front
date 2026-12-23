@@ -81,14 +81,42 @@ const isFamilyContext = computed(() => {
 	return org.includes('家') || role.includes('家庭') || role.includes('人情');
 });
 
-const orgStats = ref({
+interface OrgStats {
+	memberCount: number;
+	productCount: number;
+	monthlySales: number;
+	giftTurnover: number;
+}
+
+const orgStats = ref<OrgStats>({
 	memberCount: 42,
 	productCount: 128,
 	monthlySales: 168900,
 	giftTurnover: 46200,
 });
 
-const familyStats = ref({
+interface FamilyStats {
+	memberCount: number;
+	monthEventCount: number;
+	eventCount: number;
+	dailyExpense: number;
+	dailyIncome: number;
+	dailyCount: number;
+	giftExpense: number;
+	giftIncome: number;
+	totalExpense: number;
+	totalIncome: number;
+	netBalance: number;
+	savingsRate: number;
+	expenseMomTrend: string;
+	expenseYoyTrend: string;
+	incomeMomTrend: string;
+	incomeYoyTrend: string;
+	balanceMomTrend: string;
+	balanceYoyTrend: string;
+}
+
+const familyStats = ref<FamilyStats>({
 	memberCount: 0,
 	monthEventCount: 0,
 	eventCount: 0,

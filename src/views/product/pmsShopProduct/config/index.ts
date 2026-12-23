@@ -91,6 +91,3 @@ export const DEFAULT_SHOP_SOURCE_OPTIONS = [
 	{ typeCode: 'jd', typeName: '京东商城' },
 	{ typeCode: 'tb', typeName: '淘宝/天猫' },
 ];
-
-export const labelCol: { span: number } = { span: 5 };
-export const wrapperCol: { span: number } = { span: 19 };

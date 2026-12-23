@@ -626,7 +626,7 @@ watch(
 	},
 );
 
-watch(isReturnGift, (val) => {
+watch(isReturnGift, (val: boolean) => {
 	if (!val) {
 		formInfo.value.relatedRecordId = undefined;
 	}

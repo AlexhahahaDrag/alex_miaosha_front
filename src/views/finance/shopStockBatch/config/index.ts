@@ -75,9 +75,6 @@ export const DEFAULT_VALID_OPTIONS = [
 	{ typeCode: '0', typeName: '失效' },
 ];
 
-export const labelCol: { span: number } = { span: 5 };
-export const wrapperCol: { span: number } = { span: 19 };
-
 export const labelMap = ref<Record<string, { name: string; label: string }>>({
 	batchCode: { name: 'batchCode', label: '批次编码' },
 	batchName: { name: 'batchName', label: '批次名称' },

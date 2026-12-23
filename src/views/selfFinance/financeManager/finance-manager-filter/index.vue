@@ -312,7 +312,7 @@ const selectPeriod = (key: string) => {
 };
 
 // 快捷预设（日常记账高频维度：本月、上月、近30天、今年）
-const rangePresets = ref([
+const rangePresets = ref<Array<{ label: string; value: [Dayjs, Dayjs] }>>([
 	{
 		label: '本月',
 		value: getMonthRangeDayjs(),

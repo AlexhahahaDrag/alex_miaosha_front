@@ -161,7 +161,7 @@ const getMin = (num: number) => {
 	return getMin(num / 10) * 10;
 };
 
-const options = ref(chartOption);
+const options = ref<any>(chartOption);
 
 watch(
 	() => props.data,

@@ -56,7 +56,7 @@ const router = useRouter();
 const tabsStore = useTabsStore();
 const { getIsContentFullscreen: isFullscreen } = storeToRefs(tabsStore);
 
-const isRouterAlive = ref(true);
+const isRouterAlive = ref<boolean>(true);
 const reloadRouteView = () => {
 	isRouterAlive.value = false;
 	nextTick(() => {

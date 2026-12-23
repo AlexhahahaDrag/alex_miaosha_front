@@ -94,6 +94,3 @@ export const rulesRef = reactive({
 		},
 	],
 });
-
-export const labelCol = { span: 5 };
-export const wrapperCol = { span: 19 };

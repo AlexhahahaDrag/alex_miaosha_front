@@ -20,6 +20,3 @@ export const rulesRef: Record<string, Rule[]> = {
 		},
 	],
 };
-
-export const labelCol = ref<{ span: number }>({ span: 5 });
-export const wrapperCol = ref<{ span: number }>({ span: 19 });

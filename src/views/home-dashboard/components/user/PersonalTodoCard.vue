@@ -130,7 +130,7 @@ const saveLocalTodos = (items: TodoItem[]) => {
 	}
 };
 
-const newTodoText = ref('');
+const newTodoText = ref<string>('');
 const todoItems = ref<TodoItem[]>(loadLocalTodos());
 
 const activeTodoCount = computed(

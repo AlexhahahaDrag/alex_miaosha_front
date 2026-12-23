@@ -326,9 +326,6 @@ export const getCategoryPillStyle = (name?: string) => {
 	};
 };
 
-export const labelCol: { span: number } = { span: 5 };
-export const wrapperCol: { span: number } = { span: 19 };
-
 // 明细表单校验规则
 export const rulesRef: Record<string, Rule[]> = {
 	name: [{ required: true, message: '名称不能为空！' }],

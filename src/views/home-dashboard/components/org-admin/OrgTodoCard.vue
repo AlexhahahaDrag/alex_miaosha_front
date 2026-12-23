@@ -187,7 +187,7 @@ const defaultOrgTodos: OrgTodoItem[] = [
 
 const todoList = ref<OrgTodoItem[]>([...defaultOrgTodos]);
 const eventList = ref<FamilyEventItem[]>([]);
-const totalEvents = ref(0);
+const totalEvents = ref<number>(0);
 
 const EVENT_TYPE_NAMES: Record<string, string> = {
 	WEDDING: '婚礼',

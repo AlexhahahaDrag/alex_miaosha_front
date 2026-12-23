@@ -218,7 +218,7 @@ const result = ref<GiftReturnRecommendationVo | null>(null);
 
 watch(
 	() => props.open,
-	(val) => {
+	(val: boolean) => {
 		if (val && props.person) {
 			result.value = null;
 			void handleCalculate();

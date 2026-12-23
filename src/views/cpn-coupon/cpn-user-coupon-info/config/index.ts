@@ -57,9 +57,6 @@ export interface CpnUserCouponInfoData {
 	expireTime?: Dayjs | string;
 }
 
-export const labelCol = ref({ span: 5 });
-export const wrapperCol = ref({ span: 19 });
-
 export const labelMap = ref<Record<string, { name: string; label: string }>>({
 	userName: { name: 'userName', label: '核销用户' },
 	couponName: { name: 'couponName', label: '消费券' },

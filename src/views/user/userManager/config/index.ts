@@ -88,9 +88,6 @@ export interface UserManagerInfo {
 	roleInfoVoList?: Array<{ id?: string; roleName?: string; roleCode?: string }>;
 }
 
-export const labelCol = { span: 5 };
-export const wrapperCol = { span: 19 };
-
 export const rulesRef = {
 	username: [
 		{

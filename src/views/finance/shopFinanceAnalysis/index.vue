@@ -223,7 +223,7 @@ const topPayWayItem = computed(() => {
 	};
 });
 
-const tooltip = ref({
+const tooltip = ref<{ trigger: string; formatter: string }>({
 	trigger: 'item',
 	formatter: '{b} : {c}元({d}%)',
 });

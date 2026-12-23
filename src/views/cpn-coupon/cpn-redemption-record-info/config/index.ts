@@ -51,9 +51,6 @@ export interface CpnRedemptionRecordInfoData {
 	remarks?: string;
 }
 
-export const labelCol = ref({ span: 5 });
-export const wrapperCol = ref({ span: 19 });
-
 export const labelMap = ref<Record<string, { name: string; label: string }>>({
 	userCouponId: {
 		name: 'userCouponId',
