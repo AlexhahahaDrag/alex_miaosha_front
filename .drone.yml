@@ -4,7 +4,8 @@ name: alex_miaosha_front
 
 steps: # 定义流水线执行步骤，这些步骤将顺序执行
   - name: pnpm-package # 流水线名称
-    image: node:22 # 锁定 Node LTS 镜像，避免 node:latest 变更导致 CI 失败
+    pull: if-not-exists # 优先使用宿主机已预拉的镜像，避免每次联网拉取
+    image: node:24-alpine # 锁定 Node LTS 镜像，与 mobile 统一；alpine 体积更小便于服务器预拉
     volumes: # 将容器内目录挂载到宿主机，仓库需要开启Trusted设置
       - name: yarn-package
         # 将应用打包好的Jar 和执行脚本挂载出来
