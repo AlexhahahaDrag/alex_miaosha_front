@@ -19,6 +19,9 @@
 
 ## Learned User Preferences
 
+- 用户说「git提交代码」时，默认执行 **commit + push 到 GitHub (`origin`)**（推送到当前分支的 remote tracking branch，不推 `gitee`）；仅当用户明确说「只 commit / 不要 push」时才跳过 push。
+- 用户说「git提交代码并发布版本」时，默认执行 **commit + push 当前分支到 GitHub (`origin`) → 切换到 `master` 合并当前分支（先同步 `origin/master` 与 `gitee/master` 避免冲突/分叉）→ 同时推送 `origin/master`（GitHub）与 `gitee/master`（Gitee）→ 切回原分支**。三端 Gitee remote 均为 `gitee`（PC 端 `https://gitee.com/AlexhahahaDrug/alex_miaosha_front.git`）。
+
 - 前端 PC 端所有弹窗与抽屉（基于 `<BaseRbacDrawer>`、`<a-drawer>` 或 `<a-modal>`）在承载详情查看（`readonly`）或数据编辑（`edit`）时，**必须引入 `detailLoading` 全生命周期受控与骨架屏防穿透规范**：
   1. **前置重置与 Loading**：在打开抽屉调用详情查询接口前，必须前置设置 `detailLoading.value = true` 并清空 `formState.value = {}`，彻底杜绝历史脏数据闪现；
   2. **异步闭环防死锁**：接口查询必须使用 `try/finally`，确保无论成功或异常均在 `finally` 中执行 `detailLoading.value = false`；
