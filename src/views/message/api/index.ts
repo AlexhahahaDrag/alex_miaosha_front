@@ -8,7 +8,7 @@ import {
 } from '@/views/message/config';
 
 const base = '/sys-message-info';
-const baseUrl = () => `${baseService.finance}${base}`;
+const baseUrl = () => `${baseService.user}${base}`;
 
 const wrapNormalize = <T>(promise: Promise<ResponseBody<T>>): Promise<ResponseBody<T>> =>
 	promise.then((res) => (res && typeof res === 'object' ? normalizeMessageIds(res) : res));
@@ -50,7 +50,7 @@ export const publishSysMessage = (
 export const deleteSysMessages = (ids: string): Promise<ResponseBody<boolean>> =>
 	deleteData<boolean>(baseUrl(), { ids });
 
-const noticeConfigBaseUrl = () => `${baseService.finance}/user-notice-config`;
+const noticeConfigBaseUrl = () => `${baseService.user}/user-notice-config`;
 
 export const getMyNoticeConfigs = (): Promise<ResponseBody<UserNoticeConfigData[]>> =>
 	wrapNormalize(getData<UserNoticeConfigData[]>(`${noticeConfigBaseUrl()}/my-configs`));
